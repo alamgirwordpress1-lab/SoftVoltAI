@@ -165,6 +165,9 @@ export function VoltPanel({ endpoint, open, onClose }: { endpoint: string; open:
       const body: unknown = res.headers.get("content-type")?.includes("json") ? await res.json() : await res.text();
       reply = replyText(body).trim();
       failed = !res.ok || !reply;
+      if (!failed && body && typeof body === "object" && (body as { leadCaptured?: unknown }).leadCaptured === true) {
+        (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.("event", "generate_lead", { form_id: "volt", form_name: "Volt chat", page_location: window.location.href });
+      }
     } catch {
       reply = "";
     } finally {

@@ -191,7 +191,7 @@ async function complete(messages: ChatMessage[], withThinkingSwitch = true, atte
 }
 
 /** One visitor message in, one reply out (after any tool calls). */
-export async function voltReply(history: Turn[], message: string, sessionId: string): Promise<string> {
+export async function voltReply(history: Turn[], message: string, sessionId: string): Promise<{ output: string; leadCaptured: boolean }> {
   const messages: ChatMessage[] = [
     { role: "system", content: VOLT_SYSTEM_PROMPT },
     ...history.map((t) => ({ role: t.role, content: t.content })),
@@ -206,12 +206,12 @@ export async function voltReply(history: Turn[], message: string, sessionId: str
     try {
       reply = await complete(messages);
     } catch (err) {
-      if (saved === "booking") return BOOKED;
-      if (saved === "hot_lead") return HANDED_OFF;
+      if (saved === "booking") return { output: BOOKED, leadCaptured: true };
+      if (saved === "hot_lead") return { output: HANDED_OFF, leadCaptured: true };
       throw err;
     }
     const calls = reply.tool_calls ?? [];
-    if (!calls.length || round === MAX_TOOL_ROUNDS) return (reply.content ?? "").trim();
+    if (!calls.length || round === MAX_TOOL_ROUNDS) return { output: (reply.content ?? "").trim(), leadCaptured: saved !== null };
 
     // the tool round keeps the model's own message (and any reasoning) so the follow-up call has the full context
     messages.push({ role: "assistant", content: reply.content ?? "", tool_calls: calls, ...(reply.reasoning_content ? { reasoning_content: reply.reasoning_content } : {}) });
@@ -223,5 +223,5 @@ export async function voltReply(history: Turn[], message: string, sessionId: str
       messages.push({ role: "tool", tool_call_id: call.id, content: result });
     }
   }
-  return "";
+  return { output: "", leadCaptured: saved !== null };
 }

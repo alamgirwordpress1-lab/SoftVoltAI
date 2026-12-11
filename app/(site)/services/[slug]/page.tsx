@@ -85,12 +85,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = await cms.getService(slug);
   if (!service) return {};
+  const seoTitle = service.seoTitle?.trim();
   return {
-    title: service.title,
+    title: seoTitle ? { absolute: seoTitle } : service.title,
     description: service.seo,
     alternates: { canonical: `/services/${slug}` },
     ...shareMetadata({
-      title: `${service.title} · SoftVolt AI`,
+      title: seoTitle || `${service.title} · SoftVolt AI`,
       description: service.seo,
       path: `/services/${slug}`,
     }),

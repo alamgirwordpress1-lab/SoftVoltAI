@@ -313,7 +313,7 @@ export const homeCopy = page("home", "/", "Home", {
       ),
       email_label: text("Email — label", "Email"),
       hours_label: text("Hours — label", "Hours"),
-      hours_text: text("Hours — text", "{location} · {offset} · UK and US overlap, daily", "{location} and {offset} come from Headless settings."),
+      hours_text: text("Hours — text", "Dhaka, Bangladesh (UTC+6) — ahead of the UK, with daily UK and US overlap", "{location} and {offset} come from Headless settings."),
       later_label: text("Links for later — label", "Not ready to brief?"),
       later_links: items(
         "Links for later",

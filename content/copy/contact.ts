@@ -54,7 +54,7 @@ export const contactCopy = page("contact", "/contact", "Contact", {
       ),
       email_label: text("Email — label", "Email"),
       hours_label: text("Hours — label", "Hours"),
-      hours_text: text("Hours — text", "{location} · {offset} · UK and US overlap, daily", "{location} and {offset} come from Headless settings."),
+      hours_text: text("Hours — text", "Dhaka, Bangladesh (UTC+6) — ahead of the UK, with daily UK and US overlap", "{location} and {offset} come from Headless settings."),
       nda_label: text("NDA — label", "NDA first?"),
       nda_text: para("NDA — text", "Tick the box in the form. The mutual NDA arrives before any client detail is discussed.", undefined, 2),
       brief_label: text("Project brief — label", "Ready to brief a project?"),

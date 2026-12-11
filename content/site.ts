@@ -55,6 +55,8 @@ export const nav = {
   products: { label: "Our Products", href: "/products" },
   caseStudies: { label: "Case Studies", href: "/case-studies" },
   pricing: { label: "Pricing", href: "/pricing" },
+  blog: { label: "Blog", href: "/blog" },
+  contact: { label: "Contact", href: "/contact" },
   about: { label: "About SoftVolt AI", href: "/about" },
 };
 

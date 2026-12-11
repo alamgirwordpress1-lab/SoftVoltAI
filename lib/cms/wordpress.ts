@@ -130,6 +130,7 @@ interface RawService {
   /** The service's own editor: the long-form body, HTML already formatted by WordPress. */
   content: string | null;
   orderIndex: number;
+  seo: RawSeo | null;
   pillars: { nodes: { slug: string; name: string; description: string | null }[] };
   serviceFields: {
     heading: string | null;
@@ -161,15 +162,21 @@ function splitServiceBody(html: string | null | undefined): { body?: string; faq
   const heading = FAQ_HEADING.exec(content);
   if (!heading) return { body: content, faqs: [] };
 
-  const body = content.slice(0, heading.index).trim() || undefined;
+  let body = content.slice(0, heading.index).trim() || undefined;
   const rest = content.slice(heading.index + heading[0].length);
-  const marks = [...rest.matchAll(QUESTION)];
+  // A trailing "Related…" paragraph after the last answer is not part of that
+  // answer: keep it, links intact, at the end of the body instead.
+  const relatedIndex = rest.lastIndexOf("<p>Related");
+  const hasRelated = relatedIndex >= 0 && !rest.slice(relatedIndex).includes("<h3");
+  const faqRest = hasRelated ? rest.slice(0, relatedIndex) : rest;
+  if (hasRelated) body = [body, rest.slice(relatedIndex).trim()].filter(Boolean).join("\n");
+  const marks = [...faqRest.matchAll(QUESTION)];
   const faqs = marks
     .map((mark, i) => {
       const start = (mark.index ?? 0) + mark[0].length;
-      const end = i + 1 < marks.length ? (marks.at(i + 1)?.index ?? rest.length) : rest.length;
+      const end = i + 1 < marks.length ? (marks.at(i + 1)?.index ?? faqRest.length) : faqRest.length;
       // an answer of several paragraphs reads as one, with a space where each paragraph ended
-      const answer = plain(rest.slice(start, end).replace(/<\/(p|li|div)>/gi, " ").replace(/\s+/g, " "));
+      const answer = plain(faqRest.slice(start, end).replace(/<\/(p|li|div)>/gi, " ").replace(/\s+/g, " "));
       return { question: plain(mark[1]), answer };
     })
     .filter((faq) => faq.question && faq.answer);
@@ -213,7 +220,8 @@ export async function wpServices(): Promise<WpServices | null> {
       deliverables: lines(fields?.deliverables),
       signals: lines(fields?.signals),
       stack: lines(fields?.stack),
-      seo: plain(fields?.seoDescription ?? ""),
+      seo: plain(node.seo?.metaDesc || fields?.seoDescription || ""),
+      seoTitle: plain(node.seo?.title ?? "") || undefined,
       agencyTypes: (fields?.agencyTypes?.nodes ?? []).map((a) => a.slug),
       // the service's editor: the body, and the questions under its FAQ heading; an empty editor is no section at all
       body,

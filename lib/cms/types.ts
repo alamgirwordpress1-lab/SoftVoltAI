@@ -28,6 +28,8 @@ export interface ServiceDetail {
   stack: string[];
   /** SEO description, under 160 characters. */
   seo: string;
+  /** Yoast SEO title, when set in WordPress. Preferred over the H1 for metadata. */
+  seoTitle?: string;
   /** Agency types this is most relevant to. */
   agencyTypes?: string[];
   /** The long-form body under the deliverables: the service's editor in WordPress, above its FAQ heading, rendered inside .prose-site. */

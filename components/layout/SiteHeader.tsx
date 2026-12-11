@@ -73,7 +73,7 @@ export function SiteHeader({ chrome }: { chrome: SiteChrome }) {
 
         {/* five menus beside a 77px logo: the full menu needs xl, and the search box stays an icon until 2xl */}
         <nav aria-label="Primary" className="ml-auto hidden xl:block">
-          <ul className="flex items-center gap-5 2xl:gap-8">
+          <ul className="flex items-center gap-4 2xl:gap-6">
             <li>
               <MegaMenu pillars={menuPillars} active={isActive(nav.services.href)} notes={chrome.mega} />
             </li>
@@ -121,6 +121,21 @@ export function SiteHeader({ chrome }: { chrome: SiteChrome }) {
                 {nav.pricing.label}
               </Link>
             </li>
+            {[nav.blog, nav.contact].map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className={cn(
+                    "relative whitespace-nowrap text-[15px] transition-colors duration-150 hover:text-ink",
+                    "after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-left after:bg-current after:transition-transform after:duration-200",
+                    isActive(item.href) ? "text-ink after:scale-x-100" : "text-muted after:scale-x-0 hover:after:scale-x-100",
+                  )}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
             <li>
               <NavDropdown label={nav.about.label} items={aboutLinks} active={isActive(nav.about.href)} />
             </li>
@@ -211,7 +226,12 @@ export function SiteHeader({ chrome }: { chrome: SiteChrome }) {
           <Link href={nav.pricing.href} onClick={close} className="block border-b border-line py-3.5 text-lg text-ink">
             {nav.pricing.label}
           </Link>
-
+          <Link href={nav.blog.href} onClick={close} className="block border-b border-line py-3.5 text-lg text-ink">
+            {nav.blog.label}
+          </Link>
+          <Link href={nav.contact.href} onClick={close} className="block border-b border-line py-3.5 text-lg text-ink">
+            {nav.contact.label}
+          </Link>
           <MobileGroup title={nav.about.label}>
             <ul className="space-y-3">
               {aboutLinks.map((l) => (

@@ -78,6 +78,7 @@ export function ContactForm({ copy, recaptchaKey = "" }: { copy: MessageFormCopy
       const body = (await res.json()) as { ok?: boolean; error?: string };
       if (!res.ok || !body.ok) throw new Error(body.error || "That did not send.");
       form.reset();
+      (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.("event", "generate_lead", { form_id: "contact", form_name: "Contact form", page_location: window.location.href });
       setStatus("sent");
       // the thank-you page is its own address, so an ads or analytics tool can count it as a conversion
       router.push("/thank-you");

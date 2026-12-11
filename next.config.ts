@@ -110,6 +110,9 @@ const nextConfig: NextConfig = {
     // /work became /case-studies
     return [
       { source: "/work", destination: "/case-studies", permanent: true },
+      { source: "/services/white-label-seo", destination: "/services/white-label-seo-services", permanent: true },
+      { source: "/for-agencies", destination: "/partner-programme", permanent: true },
+      { source: "/tools/seo-audit", destination: "/services/technical-seo-services", permanent: true },
       // /rates became /pricing: the word agencies search for
       { source: "/rates", destination: "/pricing", permanent: true },
       // AI SEO Engine became AI SEO Audit, Nov 2026: the address now carries the product name

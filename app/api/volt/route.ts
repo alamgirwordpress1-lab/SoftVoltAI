@@ -61,8 +61,8 @@ export async function POST(req: Request) {
 
   const { sessionId, message, history } = parsed.data;
   try {
-    const output = await voltReply(history.slice(-16), message, sessionId);
-    return NextResponse.json({ output: output || FALLBACK });
+    const { output, leadCaptured } = await voltReply(history.slice(-16), message, sessionId);
+    return NextResponse.json({ output: output || FALLBACK, leadCaptured });
   } catch (err) {
     const known = err instanceof VoltUnavailableError;
     console.error("[volt] reply failed", known ? err.message : err);

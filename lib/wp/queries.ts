@@ -81,7 +81,8 @@ export const SERVICES = /* GraphQL */ `
         title
         content
         orderIndex
-        pillars { nodes { slug name description } }
+      ${SEO}
+      pillars { nodes { slug name description } }
         serviceFields {
           heading
           summary

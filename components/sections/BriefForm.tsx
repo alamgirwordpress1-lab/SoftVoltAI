@@ -181,6 +181,7 @@ export function BriefForm({
       });
       const json = await res.json();
       if (!res.ok || !json.ok) throw new Error(json.error || "Something went wrong");
+      (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.("event", "generate_lead", { form_id: "brief", form_name: "Brief form", page_location: window.location.href });
       setStatus("sent");
       // its own address, so an ads or analytics tool can count a sent brief as a conversion
       router.push("/thank-you/brief");

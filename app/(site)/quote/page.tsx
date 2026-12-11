@@ -19,8 +19,9 @@ export const metadata: Metadata = {
  * and "I want this design" link lands on it. /contact stays for questions and support.
  */
 export default async function QuotePage() {
+  const chrome = await getSiteChrome();
   const [copy, process] = await Promise.all([
-    getCopy(homeCopy),
+    getCopy(homeCopy, undefined, { location: chrome.location, offset: chrome.utcOffset }),
     cms.getProcess(),
   ]);
   const brief = process.find((p) => p.id === "brief");
