@@ -103,9 +103,9 @@ export async function sendToCf7(form: Cf7Form, values: Record<string, string | s
     } else body.append(name, value);
   }
 
-  const res = await fetch(`${target.base}/wp-json/contact-form-7/v1/contact-forms/${target.id}/feedback`, { method: "POST", body });
-  const json = (await res.json().catch(() => ({}))) as { status?: string; message?: string; invalid_fields?: { field?: string; message?: string }[] };
-  if (json.status === "mail_sent") return { sent: true as const };
+  const res = await fetch(`${target.base}/wp-json/contact-form-7/v1/contact-forms/${target.id}/feedback`, { headers: { "User-Agent": "SoftVoltAI-FormProxy/1.0 (+https://www.softvoltai.com)", Accept: "application/json" }, method: "POST", body });
+  const json = (await res.json().catch(() => ({}))) as { status?: string; message?: string; spam_log?: unknown; invalid_fields?: { field?: string; message?: string }[] };
+  if (json.status === "spam") console.error("CF7 spam", JSON.stringify(json.spam_log ?? null)); if (json.status === "mail_sent") return { sent: true as const };
   return {
     sent: false as const,
     reason: json.status ?? `http_${res.status}`,

@@ -45,7 +45,7 @@ export interface SiteChrome {
   calUrl: string;
   url: string;
   markets: string[];
-  nav: { services: ChromeLink; agencies: ChromeLink; products: ChromeLink; caseStudies: ChromeLink; pricing: ChromeLink; blog: ChromeLink; contact: ChromeLink; about: ChromeLink };
+  nav: { services: ChromeLink; agencies: ChromeLink; products: ChromeLink; caseStudies: ChromeLink; pricing: ChromeLink; about: ChromeLink };
   aboutLinks: ChromeLink[];
   headerCta: ChromeLink;
   cta: { primary: ChromeLink; secondary: ChromeLink };
@@ -102,8 +102,6 @@ function navFromMenu(items: WpMenuItem[]) {
     products: find("/products", "product") ?? nav.products,
     caseStudies: find("/case-studies", "case") ?? nav.caseStudies,
     pricing: find("/rates", "/pricing", "pricing", "rates") ?? nav.pricing,
-    blog: find("/blog", "blog") ?? nav.blog,
-    contact: find("/contact", "contact") ?? nav.contact,
     about: find("/about", "about") ?? nav.about,
   };
 }

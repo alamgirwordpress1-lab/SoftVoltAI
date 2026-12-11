@@ -121,21 +121,6 @@ export function SiteHeader({ chrome }: { chrome: SiteChrome }) {
                 {nav.pricing.label}
               </Link>
             </li>
-            {[nav.blog, nav.contact].map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  aria-current={isActive(item.href) ? "page" : undefined}
-                  className={cn(
-                    "relative whitespace-nowrap text-[15px] transition-colors duration-150 hover:text-ink",
-                    "after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-left after:bg-current after:transition-transform after:duration-200",
-                    isActive(item.href) ? "text-ink after:scale-x-100" : "text-muted after:scale-x-0 hover:after:scale-x-100",
-                  )}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
             <li>
               <NavDropdown label={nav.about.label} items={aboutLinks} active={isActive(nav.about.href)} />
             </li>
@@ -225,12 +210,6 @@ export function SiteHeader({ chrome }: { chrome: SiteChrome }) {
           </Link>
           <Link href={nav.pricing.href} onClick={close} className="block border-b border-line py-3.5 text-lg text-ink">
             {nav.pricing.label}
-          </Link>
-          <Link href={nav.blog.href} onClick={close} className="block border-b border-line py-3.5 text-lg text-ink">
-            {nav.blog.label}
-          </Link>
-          <Link href={nav.contact.href} onClick={close} className="block border-b border-line py-3.5 text-lg text-ink">
-            {nav.contact.label}
           </Link>
           <MobileGroup title={nav.about.label}>
             <ul className="space-y-3">
