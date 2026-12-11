@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export default async function QuotePage() {
   const chrome = await getSiteChrome();
   const [copy, process] = await Promise.all([
-    getCopy(homeCopy, undefined, { location: chrome.location, offset: chrome.utcOffset }),
+    getCopy(homeCopy, { location: chrome.location, offset: chrome.utcOffset }),
     cms.getProcess(),
   ]);
   const brief = process.find((p) => p.id === "brief");
