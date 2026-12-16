@@ -3,6 +3,7 @@ import { cache } from "react";
 import type { CopyOf, Field, PageCopy } from "@/content/copy/schema";
 import { wpTry } from "@/lib/wp/client";
 import { routeCta } from "@/lib/links/route-cta";
+import { alignDeep } from "@/lib/cms/align";
 
 /**
  * The words on a designed page: what an editor wrote in WordPress, with
@@ -112,5 +113,5 @@ export function mergeCopy<P extends PageCopy>(page: P, wp: Record<string, Raw> |
 export async function getCopy<P extends PageCopy>(page: P, tokens: Record<string, string> = {}): Promise<CopyOf<P>> {
   // the home page lives at "/" on the site but at /home/ in WordPress
   const wp = await readPage(page.slug, page.uri === "/" ? `/${page.slug}/` : page.uri);
-  return mergeCopy(page, wp, tokens);
+  return alignDeep(page.uri, mergeCopy(page, wp, tokens));
 }

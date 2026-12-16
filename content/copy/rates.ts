@@ -9,14 +9,14 @@ import { LIVE_FIGURES, articleSection, banner, ctaBand, faqSection, intro, packa
  */
 export const ratesCopy = page("rates", "/pricing", "Pricing", {
   seo: seo(
-    "White-label web, SEO and AI pricing",
-    "White-label pricing for agencies in USD: fixed-price websites and stores, monthly care and SEO plans, and AI chat and voice agents.",
+    "Web, SEO and AI pricing for agencies and business owners",
+    "Pricing for agencies and business owners in USD: fixed-price websites and stores, monthly care and SEO plans, and AI chat and voice agents. White-label for agencies, direct for owners.",
   ),
 
   banner: banner({
     eyebrow: "Pricing",
-    heading: "White label web development, SEO and AI pricing.",
-    lede: "Fixed prices for the build, monthly plans for what comes after it, and AI agents your clients are already asking about. These are your costs: add your margin and quote your client the same day.",
+    heading: "Web development, SEO and AI pricing for agencies and business owners.",
+    lede: "Fixed prices for the build, monthly plans for what comes after it, and AI agents your customers are already asking about. Agencies can add their margin and quote their client the same day; business owners pay the same starting prices direct.",
     factsHelp: `${LIVE_FIGURES} Today that is how many monthly plans there are and how fast a scope comes back.`,
   }),
 
@@ -30,7 +30,7 @@ export const ratesCopy = page("rates", "/pricing", "Pricing", {
     ],
     points: [
       { title: "Fixed prices, in USD", text: "Builds are priced per scope before work starts." },
-      { title: "No lock-in", text: "Monthly plans run month to month, per client site." },
+      { title: "No lock-in", text: "Monthly plans run month to month, per site." },
       { title: "Your margin is yours", text: "White-label: your brand, your invoice, your price." },
       { title: "Nothing hidden", text: "Hosting, licences and AI usage passed through at cost." },
     ],
@@ -91,7 +91,7 @@ export const ratesCopy = page("rates", "/pricing", "Pricing", {
 
   monthly: packageSection("Monthly plans", {
     eyebrow: "After launch",
-    heading: "Monthly plans per client site.",
+    heading: "Monthly plans per site.",
     lede: "Need just one service? Pick it on its own. Or turn every launch into monthly income: Care keeps the site safe, Grow gets it found in Google and in AI answers, and Grow + AI adds an agent that answers leads around the clock.",
     price_note: "Per client site · billed monthly · cancel any time",
     button: ["Start with one site", "/quote"],

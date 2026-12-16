@@ -5,6 +5,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/content/site";
+import { alignCmsText, alignDeep } from "@/lib/cms/align";
 import { shareMetadata } from "@/lib/seo/share";
 import { cms } from "@/lib/cms";
 import { getSiteChrome } from "@/lib/cms/site";
@@ -33,7 +34,8 @@ export async function generateStaticParams() {
 
 async function read(uri: string[]) {
   if (!uri.length || RESERVED.has(uri[0])) return null;
-  return cms.getPage(`/${uri.join("/")}`);
+  const path = "/" + uri.join("/");
+  return alignDeep(path, await cms.getPage(path));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ uri: string[] }> }): Promise<Metadata> {
@@ -43,7 +45,7 @@ export async function generateMetadata({ params }: { params: Promise<{ uri: stri
   const path = `/${uri.join("/")}`;
   // Yoast first, then the editor's lede, then the page's own opening lines: a
   // page an editor added in a hurry still reaches search with a description.
-  const description = page.seo.description || page.lede || page.excerpt;
+  const description = alignCmsText(path, page.seo.description || page.lede || page.excerpt);
   return {
     title: page.title,
     description: description || undefined,
@@ -58,7 +60,7 @@ export default async function WordPressPage({ params }: { params: Promise<{ uri:
   const page = await read(uri);
   if (!page) notFound();
   const path = `/${uri.join("/")}`;
-  const description = page.seo.description || page.lede || page.excerpt;
+  const description = alignCmsText(path, page.seo.description || page.lede || page.excerpt);
   const updated = page.modified ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(page.modified)) : "";
   const chrome = await getSiteChrome();
   // what a page like this is always asked: when it changed, who it covers, where to ask
@@ -120,7 +122,7 @@ export default async function WordPressPage({ params }: { params: Promise<{ uri:
           {/* the editor's own HTML, styled by .prose-site. Full width on the owner's
               instruction: a policy is skimmed for a heading more often than read
               from end to end, and these pages carry tables and long lists. */}
-          <div className="prose-site max-w-none" dangerouslySetInnerHTML={{ __html: page.content }} />
+          <div className="prose-site max-w-none" dangerouslySetInnerHTML={{ __html: alignCmsText(path, page.content) }} />
         </div>
       </section>
     </>

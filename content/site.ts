@@ -5,7 +5,7 @@ export const site = {
   // would otherwise leave us with an empty origin, and `new URL("")` throws
   // during the build.
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.softvoltai.com",
-  tagline: "The white-label production and growth team behind agencies.",
+  tagline: "Websites, SEO and AI automation for agencies and business owners.",
   /**
    * The logo, and the white version for dark backgrounds (the footer, and the
    * header in dark mode). Both live in /public/brand; uploads on the Headless
@@ -15,10 +15,10 @@ export const site = {
   logoDark: { src: "/brand/softvoltai-logo-white.png", alt: "SoftVolt AI", width: 663, height: 246 },
   /** Meta description and Open Graph copy: kept under 160 characters so search results do not cut it off. */
   description:
-    "White-label web development, SEO and AI automation for UK, US, Canadian and Australian agencies: WordPress, Next.js and Laravel, built under your brand.",
+    "Websites, SEO and AI automation for agencies and business owners in the UK, US, Canada, Australia and EU: white-label for agencies, direct for owners.",
   /** The longer description, for schema.org where length is not penalised. */
   longDescription:
-    "SoftVolt AI is the white-label production and growth team behind agencies in the UK, US, Canada and Australia. WordPress, WooCommerce, headless Next.js, Payload, Sanity, Shopify, Webflow, AI automation, SEO and paid media — delivered under your brand from Dhaka, with UK and US overlap hours.",
+    "SoftVolt AI builds websites, SEO and AI automation for agencies and business owners in the UK, US, Canada, Australia and the European Union. Agencies get white-label delivery under their own brand and we never contact their clients; business owners work with us directly. WordPress, WooCommerce, headless Next.js, Payload, Sanity, Shopify, Webflow, AI automation, SEO and paid media, delivered from Dhaka with UK and US overlap hours.",
   // TODO(owner): create this mailbox on softvoltai.com before launch.
   email: "hello@softvoltai.com",
   location: "Dhaka, Bangladesh",
@@ -30,6 +30,19 @@ export const site = {
   privacyPath: "/privacy-policy",
   termsPath: "/terms-and-conditions",
   markets: ["United Kingdom", "United States", "Canada", "Australia", "European Union"],
+  /** Proof shown on the homepage; keep llms.txt and schema in step with these. */
+  proof: { websites: "300+", clients: "150+", agencyPartners: "60+", caseStudies: 15 },
+  /** Starting prices shown on /pricing; keep llms.txt and schema in step. */
+  startingPrices: [
+    { name: "Landing page", price: 1190, currency: "USD", unit: "project" },
+    { name: "Website build from Figma", price: 2390, currency: "USD", unit: "project" },
+    { name: "Business website", price: 3490, currency: "USD", unit: "project" },
+    { name: "WooCommerce store", price: 4490, currency: "USD", unit: "project" },
+    { name: "Headless WordPress + Next.js", price: 5990, currency: "USD", unit: "project" },
+    { name: "Care plan", price: 149, currency: "USD", unit: "month" },
+    { name: "Grow plan", price: 499, currency: "USD", unit: "month" },
+    { name: "Dedicated team Essential", price: 500, currency: "GBP", unit: "month" },
+  ],
   /**
    * The company's own profiles elsewhere, listed as `sameAs` in the
    * organisation schema: they tell search engines these accounts and this site

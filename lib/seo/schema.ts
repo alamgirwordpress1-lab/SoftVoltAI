@@ -21,7 +21,7 @@ export function organizationSchema() {
         "@type": "ContactPoint",
         contactType: "sales",
         email: site.email,
-        areaServed: ["GB", "US", "CA", "AU"],
+        areaServed: site.markets,
         availableLanguage: ["en"],
       },
     ],
@@ -39,18 +39,29 @@ export function organizationSchema() {
       jobTitle: "Founder",
       sameAs: [founder.linkedin],
     },
+    audience: [
+      { "@type": "BusinessAudience", audienceType: "Digital agencies (white-label)" },
+      { "@type": "BusinessAudience", audienceType: "Business owners (direct)" },
+    ],
     knowsAbout: pillars.flatMap((p) => p.services.map((s) => s.name)),
-    makesOffer: pillars.flatMap((p) =>
+    makesOffer: [
+      ...site.startingPrices.map((x) => ({
+        "@type": "Offer",
+        url: `${site.url}/pricing`,
+        priceSpecification: { "@type": "PriceSpecification", minPrice: x.price, priceCurrency: x.currency },
+        itemOffered: { "@type": "Service", name: x.name, provider: { "@id": orgId } },
+      })),
+      ...pillars.flatMap((p) =>
       p.services.map((s) => ({
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: `White-label ${s.name}`,
+          name: s.name,
           description: s.summary,
           provider: { "@id": orgId },
         },
-      })),
-    ),
+      }))),
+    ],
   };
 }
 

@@ -39,7 +39,7 @@ const roboto = Roboto({
   display: "swap",
 });
 
-const title = "White-label web development for agencies · SoftVolt AI";
+const title = "Websites, SEO and AI for agencies and business owners · SoftVolt AI";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -85,9 +85,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       {/* browser extensions such as Grammarly add attributes to <body> before React loads */}
       <body suppressHydrationWarning>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
-        {/* GA4 loads after the page has finished loading, so it never competes with the first screen on a phone */}
+        {/* GA4 loads after the page has finished loading, with Consent Mode defaulting to denied until CookieYes analytics consent, so it never competes with the first screen on a phone */}
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-ZSCLP7MB5T" strategy="lazyOnload" />
-        <Script id="ga4" strategy="lazyOnload" dangerouslySetInnerHTML={{ __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZSCLP7MB5T');` }} />
+        <Script id="ga4" strategy="lazyOnload" dangerouslySetInnerHTML={{ __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});if(document.cookie.indexOf('analytics:yes')>-1){gtag('consent','update',{analytics_storage:'granted'});}document.addEventListener('cookieyes_consent_update',function(e){var a=(e.detail&&e.detail.accepted)||[];gtag('consent','update',{analytics_storage:a.indexOf('analytics')>-1?'granted':'denied'});});gtag('js',new Date());gtag('config','G-ZSCLP7MB5T');` }} />
         <MotionRoot />
         {children}
       </body>
