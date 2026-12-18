@@ -24,7 +24,7 @@ export const site = {
   location: "Dhaka, Bangladesh",
   timeZone: "Asia/Dhaka",
   utcOffset: "UTC+6",
-  calUrl: process.env.NEXT_PUBLIC_CAL_URL ?? "",
+  calUrl: process.env.NEXT_PUBLIC_CAL_URL ?? "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2r-PIY1f41ZMjP61D5r0kPa-HXzW4GvSDbYoYfCbqIVa1MmOg2gp4_-L4M9P9SVG2VY0rlcITW",
   founderLinkedIn: "https://www.linkedin.com/in/wordpress-developer-alan/",
   /** The two legal pages. They are WordPress pages (rendered by the catch-all route), so these are their slugs there. */
   privacyPath: "/privacy-policy",
@@ -34,13 +34,13 @@ export const site = {
   proof: { websites: "300+", clients: "150+", agencyPartners: "60+", caseStudies: 15 },
   /** Starting prices shown on /pricing; keep llms.txt and schema in step. */
   startingPrices: [
-    { name: "Landing page", price: 1190, currency: "USD", unit: "project" },
-    { name: "Website build from Figma", price: 2390, currency: "USD", unit: "project" },
-    { name: "Business website", price: 3490, currency: "USD", unit: "project" },
-    { name: "WooCommerce store", price: 4490, currency: "USD", unit: "project" },
-    { name: "Headless WordPress + Next.js", price: 5990, currency: "USD", unit: "project" },
-    { name: "Care plan", price: 149, currency: "USD", unit: "month" },
-    { name: "Grow plan", price: 499, currency: "USD", unit: "month" },
+    { name: "Landing page", price: 99, currency: "USD", unit: "project" },
+    { name: "Website build from Figma", price: 199, currency: "USD", unit: "project" },
+    { name: "Business website", price: 299, currency: "USD", unit: "project" },
+    { name: "WooCommerce store", price: 399, currency: "USD", unit: "project" },
+    { name: "Headless WordPress + Next.js", price: 499, currency: "USD", unit: "project" },
+    { name: "Care plan", price: 99, currency: "USD", unit: "month" },
+    { name: "Grow plan", price: 199, currency: "USD", unit: "month" },
     { name: "Dedicated team Essential", price: 500, currency: "GBP", unit: "month" },
   ],
   /**
@@ -79,7 +79,7 @@ export const aboutLinks = [
   { label: "FAQ", href: "/faq", description: "What agencies ask before the first brief" },
 ];
 
-export const headerCta = { label: "Book a call", href: "/contact#call" };
+export const headerCta = { label: "Book a call", href: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2r-PIY1f41ZMjP61D5r0kPa-HXzW4GvSDbYoYfCbqIVa1MmOg2gp4_-L4M9P9SVG2VY0rlcITW" };
 
 export const companyLinks = [
   { label: "About", href: "/about" },
@@ -115,6 +115,6 @@ export const socials: { label: string; href: string; icon: "linkedin" | "mail" |
 
 export const cta = {
   primary: { label: "Send us a brief", href: "/quote" },
-  secondary: { label: "Book a 20-min scoping call", href: "/contact#call" },
+  secondary: { label: "Book a 20-min scoping call", href: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2r-PIY1f41ZMjP61D5r0kPa-HXzW4GvSDbYoYfCbqIVa1MmOg2gp4_-L4M9P9SVG2VY0rlcITW" },
   tertiary: { label: "See services & rates", href: "/services" },
 };

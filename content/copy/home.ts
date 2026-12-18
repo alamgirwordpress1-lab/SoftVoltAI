@@ -276,7 +276,7 @@ export const homeCopy = page("home", "/", "Home", {
     r.fields.link.value = { text: "See all pricing", url: "/pricing" };
     r.fields.button.value = { text: "Start with one site", url: "/quote" };
     r.fields.price_note.value = "Per client site · billed monthly";
-    r.fields.note.value = "Websites from $1,190 one-time, and an AI-ready website bundle at $4,990. See the full price list.";
+    r.fields.note.value = "Websites from $99 one-time, and an AI-ready website bundle at $1,249. See the full price list.";
     return r;
   })(),
 

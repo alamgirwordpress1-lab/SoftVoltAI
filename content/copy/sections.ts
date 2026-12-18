@@ -101,7 +101,7 @@ export const faqSection = (d: { eyebrow?: string; heading?: string } = {}) =>
         "{email} becomes the contact email from Headless settings.",
       ),
       card_button: link("Side card — button", "Send us a brief", "/quote"),
-      card_link: link("Side card — text link", "Book a call", "/contact#call"),
+      card_link: link("Side card — text link", "Book a call", "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2r-PIY1f41ZMjP61D5r0kPa-HXzW4GvSDbYoYfCbqIVa1MmOg2gp4_-L4M9P9SVG2VY0rlcITW"),
     },
     "The questions themselves are edited under FAQs in the menu on the left.",
   );

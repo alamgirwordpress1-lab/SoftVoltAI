@@ -38,9 +38,9 @@ function softvolt_settings_schema(): array
         'cta_primary_label' => ['label' => 'Primary CTA label', 'type' => 'text', 'default' => 'Send us a brief'],
         'cta_primary_href'  => ['label' => 'Primary CTA link', 'type' => 'text', 'default' => '/contact'],
         'cta_secondary_label' => ['label' => 'Secondary CTA label', 'type' => 'text', 'default' => 'Book a 20-min scoping call'],
-        'cta_secondary_href'  => ['label' => 'Secondary CTA link', 'type' => 'text', 'default' => '/contact#call'],
+        'cta_secondary_href'  => ['label' => 'Secondary CTA link', 'type' => 'text', 'default' => 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2r-PIY1f41ZMjP61D5r0kPa-HXzW4GvSDbYoYfCbqIVa1MmOg2gp4_-L4M9P9SVG2VY0rlcITW'],
         'header_cta_label'  => ['label' => 'Header button label', 'type' => 'text', 'default' => 'Book a call'],
-        'header_cta_href'   => ['label' => 'Header button link', 'type' => 'text', 'default' => '/contact#call'],
+        'header_cta_href'   => ['label' => 'Header button link', 'type' => 'text', 'default' => 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2r-PIY1f41ZMjP61D5r0kPa-HXzW4GvSDbYoYfCbqIVa1MmOg2gp4_-L4M9P9SVG2VY0rlcITW'],
 
         // the footer
         'footer_blurb'      => ['label' => 'Footer blurb', 'type' => 'textarea', 'default' => ''],

@@ -82,7 +82,7 @@ export const searchPages: SearchPage[] = [
   },
   {
     title: "Book a 20-minute scoping call",
-    url: "/contact#call",
+    url: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2r-PIY1f41ZMjP61D5r0kPa-HXzW4GvSDbYoYfCbqIVa1MmOg2gp4_-L4M9P9SVG2VY0rlcITW",
     description: "Prefer to talk? A 20-minute scoping call is free.",
     keywords: ["call", "meeting", "book a call", "talk", "consultation"],
   },

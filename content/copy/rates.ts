@@ -54,8 +54,8 @@ export const ratesCopy = page("rates", "/pricing", "Pricing", {
         undefined,
         3,
       ),
-      price: text("Price", "$4,990"),
-      compare: text("Small text beside the price", "one-time · about $5,500 bought separately"),
+      price: text("Price", "$1,249"),
+      compare: text("Small text beside the price", "one-time · about $1,390 bought separately"),
       includes: para(
         "What is included, one per line",
         [
@@ -67,7 +67,7 @@ export const ratesCopy = page("rates", "/pricing", "Pricing", {
         ].join("\n"),
       ),
       button: link("Button", "Get a quote", "/quote"),
-      button_2: link("Second button", "Book a 20-min scoping call", "/contact#call"),
+      button_2: link("Second button", "Book a 20-min scoping call", "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2r-PIY1f41ZMjP61D5r0kPa-HXzW4GvSDbYoYfCbqIVa1MmOg2gp4_-L4M9P9SVG2VY0rlcITW"),
     },
     "The featured package at the top of the Pricing page.",
   ),
@@ -80,12 +80,12 @@ export const ratesCopy = page("rates", "/pricing", "Pricing", {
     button: ["Get a quote", "/quote"],
     note: "Extra unique template: $340. Content entry, animation and extra integrations are priced on their own line in the scope.",
     packages: [
-      { name: "Landing page", best_for: "One campaign page from your design, built to convert and load fast.", price: "$1,190", includes: ["One template, responsive", "Form and tracking set up", "Speed and SEO basics"] },
-      { name: "Website build", best_for: "A WordPress site built from your approved Figma or XD design.", price: "$2,390", includes: ["Up to 5 unique templates", "Gutenberg, ACF or Elementor", "Editable by your client"] },
-      { name: "Business website", best_for: "Design and build together, when your client has no design yet.", price: "$3,490", badge: "Popular", includes: ["Design and build, up to 8 templates", "Copy placement and SEO setup", "Forms, analytics and consent"] },
-      { name: "Redesign and migration", best_for: "A new site that keeps the old one's rankings.", price: "$3,490", includes: ["Every old URL mapped and redirected", "Titles, meta and schema carried over", "Launch checks in Search Console"] },
-      { name: "WooCommerce store", best_for: "A store built from your approved design.", price: "$4,490", includes: ["Products, payments and shipping", "Order emails in the client's brand", "Checkout tested end to end"] },
-      { name: "Headless WordPress + Next.js", best_for: "WordPress editing with a Next.js front end that loads fast and scores well.", price: "$5,990+", includes: ["Next.js front end on Vercel or Cloudflare", "Preview and publish from WordPress", "Our own NexWordX builder available"] },
+      { name: "Landing page", best_for: "One campaign page from your design, built to convert and load fast.", price: "$99", includes: ["One template, responsive", "Form and tracking set up", "Speed and SEO basics"] },
+      { name: "Website build", best_for: "A WordPress site built from your approved Figma or XD design.", price: "$199", includes: ["Up to 5 unique templates", "Gutenberg, ACF or Elementor", "Editable by your client"] },
+      { name: "Business website", best_for: "Design and build together, when your client has no design yet.", price: "$299", badge: "Popular", includes: ["Design and build, up to 8 templates", "Copy placement and SEO setup", "Forms, analytics and consent"] },
+      { name: "Redesign and migration", best_for: "A new site that keeps the old one's rankings.", price: "$249", includes: ["Every old URL mapped and redirected", "Titles, meta and schema carried over", "Launch checks in Search Console"] },
+      { name: "WooCommerce store", best_for: "A store built from your approved design.", price: "$399", includes: ["Products, payments and shipping", "Order emails in the client's brand", "Checkout tested end to end"] },
+      { name: "Headless WordPress + Next.js", best_for: "WordPress editing with a Next.js front end that loads fast and scores well.", price: "$499+", includes: ["Next.js front end on Vercel or Cloudflare", "Preview and publish from WordPress", "Our own NexWordX builder available"] },
     ],
   }),
 
@@ -98,9 +98,9 @@ export const ratesCopy = page("rates", "/pricing", "Pricing", {
     note: "Prices are per site. Ten sites or more on the same plan get 10% off.",
     packages: [
       { name: "Single service", best_for: "Need just one thing? Pick one service and pay only for that.", price: "", period: "", includes: ["Website design and development", "SEO only", "AI agent or automation only", "Google or Meta Ads only", "Fixed price, agreed before we start"] },
-      { name: "Care", best_for: "Keep a finished site updated, backed up and secure.", price: "$149", period: "/month", includes: ["Updates tested on staging first", "Daily off-site backups", "Security and uptime monitoring", "Small edits each month", "Branded monthly report"] },
-      { name: "Grow", best_for: "Care plus SEO that gets the site found in Google and in AI search.", price: "$499", period: "/month", badge: "Recommended", includes: ["Everything in Care", "Technical and on-page SEO", "AEO and GEO: content shaped for AI answers", "Google Business Profile and local SEO", "Rankings and AI visibility report"] },
-      { name: "Grow + AI", best_for: "Grow plus an AI agent that answers, qualifies and books leads.", price: "$849", period: "/month", includes: ["Everything in Grow", "AI chat and voice agent on the site", "Bookings into Google Calendar or Calendly", "2 n8n lead automations included", "Agent tuned every month from real chats"] },
+      { name: "Care", best_for: "Keep a finished site updated, backed up and secure.", price: "$99", period: "/month", includes: ["Updates tested on staging first", "Daily off-site backups", "Security and uptime monitoring", "Small edits each month", "Branded monthly report"] },
+      { name: "Grow", best_for: "Care plus SEO that gets the site found in Google and in AI search.", price: "$199", period: "/month", badge: "Recommended", includes: ["Everything in Care", "Technical and on-page SEO", "AEO and GEO: content shaped for AI answers", "Google Business Profile and local SEO", "Rankings and AI visibility report"] },
+      { name: "Grow + AI", best_for: "Grow plus an AI agent that answers, qualifies and books leads.", price: "$299", period: "/month", includes: ["Everything in Grow", "AI chat and voice agent on the site", "Bookings into Google Calendar or Calendly", "2 n8n lead automations included", "Agent tuned every month from real chats"] },
     ],
   }),
 
@@ -113,7 +113,7 @@ export const ratesCopy = page("rates", "/pricing", "Pricing", {
     note: "Prefer to run it yourself? The SoftVoltAI Voice Agent plugin is free on WordPress.org, and Pro licences start at $10 a month.",
     packages: [
       { name: "AI chat and voice agent", best_for: "An agent that talks to visitors by voice or text, answers from the client's facts and books calls.", price: "$149", period: "/month + $490 setup", badge: "New", includes: ["Trained on the client's services and prices", "Voice and text, in the client's brand", "Bookings, hand-off to a person, lead inbox", "WhatsApp, Messenger and Telegram", "Monthly tuning from real conversations"] },
-      { name: "Workflow automation (n8n)", best_for: "Connect forms, CRM, email and ads so leads are followed up without anyone copying data.", price: "$390", period: "per workflow", includes: ["Mapped and agreed before it is built", "Lead routing, follow-ups, reports", "Error alerts and retries", "Handed over with documentation"] },
+      { name: "Workflow automation (n8n)", best_for: "Connect forms, CRM, email and ads so leads are followed up without anyone copying data.", price: "$299", period: "per workflow", includes: ["Mapped and agreed before it is built", "Lead routing, follow-ups, reports", "Error alerts and retries", "Handed over with documentation"] },
     ],
   }),
 
@@ -127,7 +127,7 @@ export const ratesCopy = page("rates", "/pricing", "Pricing", {
         "For agencies sending several projects every month. Instead of pricing each build, reserve capacity: a named producer, a shared channel and a set number of projects running at once.",
       ),
       link: link("Text link", "", ""),
-      button: link("Button on every plan", "Book a 20-min scoping call", "/contact#call"),
+      button: link("Button on every plan", "Book a 20-min scoping call", "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2r-PIY1f41ZMjP61D5r0kPa-HXzW4GvSDbYoYfCbqIVa1MmOg2gp4_-L4M9P9SVG2VY0rlcITW"),
       price_note: text("Under a price", "Billed monthly · no long-term contract"),
       no_price: text("Instead of a price, when a plan has none", "Let's talk"),
       no_price_note: text("Under \"Let's talk\"", "Scoped and quoted around your volume"),
@@ -171,7 +171,7 @@ export const ratesCopy = page("rates", "/pricing", "Pricing", {
       },
       {
         title: "How to get a price for your project",
-        text: "Send the brief with whatever you have: a sitemap, a Figma file, a competitor link or a few lines of text. You get a written scope and a fixed price back {scope_time}. If you want to talk it through first, [book a 20-minute scoping call](/contact#call).",
+        text: "Send the brief with whatever you have: a sitemap, a Figma file, a competitor link or a few lines of text. You get a written scope and a fixed price back {scope_time}. If you want to talk it through first, [book a 20-minute scoping call](https://calendar.google.com/calendar/appointments/schedules/AcZssZ2r-PIY1f41ZMjP61D5r0kPa-HXzW4GvSDbYoYfCbqIVa1MmOg2gp4_-L4M9P9SVG2VY0rlcITW).",
       },
     ],
   }),

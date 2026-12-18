@@ -5,7 +5,7 @@
  *  - /quote is the project brief: "Send us a brief", "Start a project",
  *    "Get a quote". New work comes in here.
  *  - /contact is the ordinary contact page: questions, support, booking a
- *    call ("/contact#call").
+ *    call ("https://calendar.google.com/calendar/appointments/schedules/AcZssZ2r-PIY1f41ZMjP61D5r0kPa-HXzW4GvSDbYoYfCbqIVa1MmOg2gp4_-L4M9P9SVG2VY0rlcITW").
  *
  * Buttons are written by editors in WordPress, so a brief button can still be
  * pointed at /contact by mistake. Every link that passes through the page copy
