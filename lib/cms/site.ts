@@ -80,6 +80,13 @@ const ICONS: Record<string, (typeof socials)[number]["icon"]> = {
   twitter: "x",
   email: "mail",
   mail: "mail",
+  pinterest: "pinterest",
+  youtube: "youtube",
+  behance: "behance",
+  dribbble: "dribbble",
+  crunchbase: "crunchbase",
+  clutch: "clutch",
+  goodfirms: "goodfirms",
 };
 
 /** A WordPress header menu, matched onto the slots the header renders. */

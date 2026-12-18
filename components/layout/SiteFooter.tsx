@@ -1,5 +1,5 @@
 import Link from "@/components/ui/Link";
-import { siFacebook, siInstagram, siX } from "simple-icons";
+import { siBehance, siCrunchbase, siDribbble, siFacebook, siInstagram, siPinterest, siX, siYoutube } from "simple-icons";
 import { Logo } from "@/components/layout/Logo";
 import { companyLinks, socials } from "@/content/site";
 import { pillars } from "@/content/pillars";
@@ -15,7 +15,22 @@ function SocialIcon({ icon }: { icon: (typeof socials)[number]["icon"] }) {
         <path d="m3.5 6.5 8.5 6.5 8.5-6.5" />
       </svg>
     );
-  const path = { facebook: siFacebook.path, instagram: siInstagram.path, x: siX.path }[icon];
+  if (icon === "clutch" || icon === "goodfirms")
+    return (
+      <span aria-hidden="true" className="ui text-[15px] font-bold leading-none">
+        {icon === "clutch" ? "C" : "G"}
+      </span>
+    );
+  const path = {
+    facebook: siFacebook.path,
+    instagram: siInstagram.path,
+    x: siX.path,
+    pinterest: siPinterest.path,
+    youtube: siYoutube.path,
+    behance: siBehance.path,
+    dribbble: siDribbble.path,
+    crunchbase: siCrunchbase.path,
+  }[icon as string];
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d={path} />

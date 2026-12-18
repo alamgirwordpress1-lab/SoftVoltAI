@@ -105,11 +105,18 @@ export const resourceLinks = [
 ];
 
 // TODO(owner): add the company's own profiles once they exist. Entries without an href are not rendered.
-export const socials: { label: string; href: string; icon: "linkedin" | "mail" | "facebook" | "instagram" | "x" }[] = [
+export const socials: { label: string; href: string; icon: "linkedin" | "mail" | "facebook" | "instagram" | "x" | "pinterest" | "youtube" | "behance" | "dribbble" | "crunchbase" | "clutch" | "goodfirms" }[] = [
   { label: "LinkedIn", href: "https://www.linkedin.com/company/softvoltai/", icon: "linkedin" },
   { label: "Email", href: "mailto:hello@softvoltai.com", icon: "mail" },
   { label: "Facebook", href: "https://www.facebook.com/softvoltai", icon: "facebook" },
-  { label: "Instagram", href: "", icon: "instagram" },
+  { label: "Crunchbase", href: "https://www.crunchbase.com/organization/softvolt-ai", icon: "crunchbase" },
+  { label: "Clutch", href: "https://clutch.co/profile/softvolt-ai", icon: "clutch" },
+  { label: "GoodFirms", href: "https://www.goodfirms.co/company/softvolt-ai", icon: "goodfirms" },
+  { label: "Instagram", href: "https://www.instagram.com/alamgirwordpress1/", icon: "instagram" },
+  { label: "Pinterest", href: "https://www.pinterest.com/alamgirwordpress1/", icon: "pinterest" },
+  { label: "YouTube", href: "https://www.youtube.com/@SoftVoltAIofficial", icon: "youtube" },
+  { label: "Behance", href: "https://www.behance.net/mdalamgir122", icon: "behance" },
+  { label: "Dribbble", href: "https://dribbble.com/alamgirwordpress1", icon: "dribbble" },
   { label: "X", href: "", icon: "x" },
 ];
 
