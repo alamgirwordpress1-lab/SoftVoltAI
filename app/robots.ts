@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
       // ChatGPT search, ChatGPT browsing, Claude, Perplexity, Google AI (Gemini, AI Overviews), Apple Intelligence
       // and Microsoft Copilot (Bingbot). A named group replaces the * group, so the same private paths stay closed.
       {
-        userAgent: ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Applebot-Extended", "Bingbot"],
+        userAgent: ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Applebot-Extended", "Bingbot", "Perplexity-User", "Claude-User", "Meta-ExternalAgent", "Amazonbot", "anthropic-ai", "cohere-ai", "Diffbot", "YouBot", "AI2Bot", "Timpibot"],
         allow: "/",
         disallow: ["/api/", "/search-index.json"],
       },
