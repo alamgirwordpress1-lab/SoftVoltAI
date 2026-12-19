@@ -4,13 +4,13 @@ import { LIVE_FIGURES, banner, ctaBand, intro, seo } from "@/content/copy/sectio
 /** /services — the four pillars. The pillar bands themselves come from Services and Pillars. */
 export const servicesCopy = page("services", "/services", "Services", {
   seo: seo(
-    "Services — build, automate, grow, support",
+    "White-label web development, SEO and AI services for agencies",
     "Every white-label service for agencies: WordPress, WooCommerce, headless Next.js, Shopify, Webflow, AI automation, SEO, ads and maintenance.",
   ),
 
   banner: banner({
     eyebrow: "Services",
-    heading: "Four pillars. One partner. Your brand on everything.",
+    heading: "White-label services for agencies. Your brand on everything.",
     lede: "Every service is delivered under your agency's name with a written scope, a named producer and a fixed price. Pick the one that matches the brief, or send the brief and let the scope tell you.",
     factsHelp: `${LIVE_FIGURES} Today that is the number of services in each pillar.`,
   }),
