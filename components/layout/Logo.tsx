@@ -69,7 +69,7 @@ export function Logo({
     <span className={cn("inline-flex items-center", className)}>
       <Image
         src={image.src}
-        alt={image.alt || name}
+        alt={name}
         width={widthFor(image)}
         height={height}
         unoptimized={isSvg(image)}
@@ -80,7 +80,7 @@ export function Logo({
       {swap ? (
         <Image
           src={swap.src}
-          alt={swap.alt || name}
+          alt={name}
           width={widthFor(swap)}
           height={height}
           unoptimized={isSvg(swap)}
