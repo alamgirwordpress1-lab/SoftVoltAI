@@ -41,7 +41,7 @@ export const site = {
     { name: "Headless WordPress + Next.js", price: 499, currency: "USD", unit: "project" },
     { name: "Care plan", price: 99, currency: "USD", unit: "month" },
     { name: "Grow plan", price: 199, currency: "USD", unit: "month" },
-    { name: "Dedicated team Essential", price: 500, currency: "GBP", unit: "month" },
+    { name: "Dedicated team Essential", price: 299, currency: "USD", unit: "month" }, { name: "Dedicated team Growth", price: 399, currency: "USD", unit: "month" }, { name: "Dedicated team Premium", price: 499, currency: "USD", unit: "month" },
   ],
   /**
    * The company's own profiles elsewhere, listed as `sameAs` in the
