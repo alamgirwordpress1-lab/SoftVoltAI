@@ -39,10 +39,6 @@ export function organizationSchema() {
       jobTitle: "Founder",
       sameAs: [founder.linkedin],
     },
-    audience: [
-      { "@type": "BusinessAudience", audienceType: "Digital agencies (white-label)" },
-      { "@type": "BusinessAudience", audienceType: "Business owners (direct)" },
-    ],
     knowsAbout: pillars.flatMap((p) => p.services.map((s) => s.name)),
     makesOffer: [
       ...site.startingPrices.map((x) => ({
