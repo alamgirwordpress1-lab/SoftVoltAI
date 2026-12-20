@@ -1,6 +1,6 @@
 import { Breadcrumbs, type Crumb } from "@/components/seo/Breadcrumbs";
 import { PageHeroVisual, type PageHighlight } from "@/components/ui/PageHeroVisual";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/Button"; import { cta } from "@/content/site"; import { cn } from "@/lib/utils";
 
 /**
  * Inner-page opener: breadcrumbs, mono eyebrow, one H1, one lede — and, from lg
@@ -73,7 +73,7 @@ export function PageHero({
           <span className={cn("eyebrow block", crumbs && "mt-8")}>{eyebrow}</span>
           <Title className={cn("display display-xl mt-5", titleSize)}>{title}</Title>
           {lede ? <p className="lede mt-6 max-w-[64ch]">{lede}</p> : null}
-          {children ? <div className="mt-8">{children}</div> : null}
+          <div className="mt-8 flex flex-wrap items-center gap-3"><Button href={cta.secondary.href} variant={dark ? "onDark" : "primary"}>Book a call</Button>{/seo/i.test(eyebrow) ? <Button href="/free-seo-tools" variant={dark ? "outlineDark" : "secondary"}>Free SEO tools</Button> : null}</div>{children ? <div className="mt-8">{children}</div> : null}
         </div>
         {visual && highlights ? (
           <div className="hidden lg:block">
