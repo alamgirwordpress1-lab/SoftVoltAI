@@ -9,7 +9,7 @@ export function organizationSchema() {
     "@context": "https://schema.org",
     "@type": ["Organization", "ProfessionalService"],
     "@id": orgId,
-    name: site.name,
+    name: "SoftVolt AI", alternateName: "SoftVoltAI", brand: { "@type": "Brand", name: "SoftVolt AI" },
     url: site.url,
     description: site.longDescription,
     email: site.email,
@@ -67,7 +67,7 @@ export function websiteSchema() {
     "@type": "WebSite",
     "@id": `${site.url}/#website`,
     url: site.url,
-    name: site.name,
+    name: "SoftVolt AI", alternateName: "SoftVoltAI", brand: { "@type": "Brand", name: "SoftVolt AI" },
     publisher: { "@id": orgId },
     inLanguage: "en-GB",
   };
