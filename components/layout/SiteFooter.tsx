@@ -120,15 +120,15 @@ export function SiteFooter({ chrome }: { chrome: SiteChrome }) {
 
         {/* copyright left, where it is read first; the two legal pages on the right,
             beside the back-to-top, which is where a reader goes looking for them */}
-        <div className="mt-2 grid gap-6 border-t border-er-line py-5 text-[14px] text-er-muted md:mt-3 md:grid-cols-3 md:items-center md:gap-8">
+        <div className="mt-2 grid gap-6 border-t border-er-line pt-5 pb-24 text-[14px] text-er-muted md:mt-3 md:grid-cols-3 md:items-center md:gap-8">
           <p>{chrome.footerNote || `© ${year} ${chrome.name}. All rights reserved.`}</p>
           {/* three equal columns, so this one sits in the middle of the row, not
               wherever the two beside it happen to end */}
           <p className="mono uppercase tracking-[0.1em] md:text-center">
-            {chrome.location} · {chrome.utcOffset} · UK &amp; US overlap
+            {chrome.location} · <a href="mailto:hello@softvoltai.com" className="normal-case tracking-normal underline decoration-er-line underline-offset-4 transition-colors hover:text-er-ink">hello@softvoltai.com</a> · <a href="tel:+8801347724078" className="normal-case tracking-normal underline decoration-er-line underline-offset-4 transition-colors hover:text-er-ink">+880 1347-724078</a>
           </p>
           {/* right padding keeps the legal links clear of most of the fixed voice agent button */}
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 md:justify-self-end lg:pr-12 xl:pr-28">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 md:justify-self-end lg:pr-12 xl:pr-64">
             {chrome.legalLinks.length ? (
               <nav aria-label="Legal">
                 <ul className="flex flex-wrap gap-x-5 gap-y-1 lg:flex-nowrap lg:whitespace-nowrap">
