@@ -11,7 +11,7 @@ import "./hero.css";
 
 /** What the banner says when WordPress has nothing to say about it. */
 const LINES = ["You win the client.", "We deliver the work.", "Your brand gets the credit."];
-const EYEBROW = "White-label web development, SEO & AI automation for agencies";
+const EYEBROW = "SoftVolt AI — websites, SEO & AI automation for agencies and business owners";
 const LEDE =
   "WordPress, WooCommerce, Shopify and Webflow builds, Next.js apps on Payload, Sanity or PostgreSQL, AI automation, SEO and paid media — delivered under your brand by a senior team in Dhaka, working UK and US hours.";
 /** The chips under the buttons are the published commitments, verbatim — the
@@ -89,7 +89,7 @@ export function Hero({
           {/* The eyebrow is the page's H1: it names the service in the words agencies
               search with. The thesis under it stays the biggest type on the page. */}
           <h1 className="eyebrow" data-after>
-            {eyebrow || EYEBROW}
+            {eyebrow && !eyebrow.toLowerCase().includes("softvolt") ? `SoftVolt AI — ${eyebrow}` : eyebrow || EYEBROW}
           </h1>
 
           {/* One sentence per line: the thesis is the typography. */}
@@ -126,7 +126,7 @@ export function Hero({
                 <rect x="3" y="4.5" width="18" height="16" rx="2.5" />
                 <path d="M3 9.5h18M8 3v3M16 3v3" />
               </svg>
-              {cta.secondary.label}
+              {/book/i.test(cta.secondary.label) ? cta.secondary.label : "Book a call"}
             </Button>
           </div>
 
@@ -147,9 +147,9 @@ export function Hero({
 
         <div className="relative order-first pb-2 pt-8 md:order-none md:pb-14 md:pt-0 lg:py-8">
           <OrbitGlobe
-            cards={cards}
+            cards={cards.filter((c) => c.kind === "client" || c.kind === "logo")}
             locations={locations}
-            label={globeLabel(cards)}
+            label={globeLabel(cards.filter((c) => c.kind === "client" || c.kind === "logo"))}
           />
           <ul className="mono mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.1em] text-muted" data-after>
             {key.hq ? (
@@ -171,6 +171,6 @@ export function Hero({
           </ul>
         </div>
       </div>
-    </section>
+      <p className="wide-x relative pb-10 text-[13px] leading-relaxed text-muted" data-after>Disclosure: some work, results and client experience shown on this site were delivered by our founder before SoftVolt AI was founded, and are shared to show the experience behind the team. <a href="/free-seo-tools" className="font-medium text-accent underline underline-offset-4">Try our free SEO tools</a>.</p>     </section>     </section>
   );
 }
