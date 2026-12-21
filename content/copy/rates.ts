@@ -78,7 +78,7 @@ export const ratesCopy = page("rates", "/pricing", "Pricing", {
     lede: "One-off prices for a build from an approved design or a full design and build. Every build includes responsive layouts, Core Web Vitals, SEO basics, a QA checklist and a clean handover.",
     price_note: "One-time · fixed price per scope",
     button: ["Get a quote", "/quote"],
-    note: "Extra unique template: $340. Content entry, animation and extra integrations are priced on their own line in the scope.",
+    note: "Extra unique template: $49. Content entry, animation and extra integrations are priced on their own line in the scope.",
     packages: [
       { name: "Landing page", best_for: "One campaign page from your design, built to convert and load fast.", price: "$99", includes: ["One template, responsive", "Form and tracking set up", "Speed and SEO basics"] },
       { name: "Website build", best_for: "A WordPress site built from your approved Figma or XD design.", price: "$199", includes: ["Up to 5 unique templates", "Gutenberg, ACF or Elementor", "Editable by your client"] },
