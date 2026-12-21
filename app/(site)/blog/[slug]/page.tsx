@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { PageHero } from "@/components/ui/PageHero";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PostAside, PostMeta } from "@/components/sections/PostAside";
-import { PostComments } from "@/components/sections/PostComments";
+import { PostComments } from "@/components/sections/PostComments";import { RelatedServices } from "@/components/seo/RelatedServices";
 import { PostNav } from "@/components/sections/PostNav";
 import { site } from "@/content/site";
 import { shareMetadata } from "@/lib/seo/share";
