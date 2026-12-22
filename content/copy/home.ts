@@ -45,9 +45,9 @@ export const homeCopy = page("home", "/", "Home", {
         "Fact",
         { value: { label: "Number", kind: "text" }, label: { label: "What it counts", kind: "text" } },
         [
-          { value: "300+", label: "websites delivered" },
-          { value: "150+", label: "clients served worldwide" },
-          { value: "60+", label: "agency partners" },
+          { value: "15", label: "live builds & case studies" },
+          { value: "2023", label: "founded; founder ex-UK agency" },
+          { value: "UK/US", label: "overlap working hours" },
         ],
         {
           help: "Up to four, such as 120+ / sites delivered for agencies. Only numbers you can stand behind. A slot left over shows the number of case studies, counted from the site.",

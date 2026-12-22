@@ -109,7 +109,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     // /work became /case-studies
     return [
-      { source: "/work", destination: "/case-studies", permanent: true }, { source: "/book-a-call", destination: "/contact", permanent: false }, { source: "/blog/topic/uncategorized", destination: "/blog", permanent: true }, { source: "/blog/softvoltai-is-a-software-company-that-helps-agencies-and-businesses-grow-faster-with-websites-seo-and-ai", destination: "/about", permanent: true }, { source: "/blog/softvoltai-is-a-software-company-that-helps-agencies-and-businesses-grow-faster-with-websites-seo-and-ai-solutions", destination: "/about", permanent: true },
+      { source: "/work", destination: "/case-studies", permanent: true }, { source: "/book-a-call", destination: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2r-PIY1f41ZMjP61D5r0kPa-HXzW4GvSDbYoYfCbqIVa1MmOg2gp4_-L4M9P9SVG2VY0rlcITW", permanent: false }, { source: "/blog/topic/uncategorized", destination: "/blog", permanent: true }, { source: "/blog/softvoltai-is-a-software-company-that-helps-agencies-and-businesses-grow-faster-with-websites-seo-and-ai", destination: "/about", permanent: true }, { source: "/blog/softvoltai-is-a-software-company-that-helps-agencies-and-businesses-grow-faster-with-websites-seo-and-ai-solutions", destination: "/about", permanent: true },
       { source: "/services/white-label-seo", destination: "/services/white-label-seo-services", permanent: true },
       { source: "/for-agencies", destination: "/partner-programme", permanent: true },
       { source: "/tools/seo-audit", destination: "/services/technical-seo-services", permanent: true },

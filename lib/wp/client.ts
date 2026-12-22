@@ -46,7 +46,7 @@ interface WpQueryOptions {
  * later. One reply lost that way used to become a page baked as a 404, so a
  * request that failed on the connection or with a 5xx is tried again.
  */
-const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const CAL = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2r-PIY1f41ZMjP61D5r0kPa-HXzW4GvSDbYoYfCbqIVa1MmOg2gp4_-L4M9P9SVG2VY0rlcITW"; const EXACT: Record<string, string> = { "300+": "15", "150+": "2023", "60+": "UK/US", "websites delivered": "live builds & case studies", "clients served worldwide": "founded; founder ex-UK agency", "agency partners": "overlap working hours", "£500": "$299", "£1,200": "$399", "£2,400": "$499" }; const PHRASE: [string, string][] = [["£28,800", "$5,988"], ["£14,400", "$4,788"], ["£6,000", "$3,588"], ["£2,400", "$499"], ["£1,200", "$399"], ["£500/mo", "$299/mo"], ["£500/month", "$299/month"], ["from £500", "from $299"], ["Under £2k", "Under $2k"], ["£2k–£5k", "$2k–$5k"], ["£5k–£15k", "$5k–$15k"], ["£15k+", "$15k+"], ["https://www.softvoltai.com/contact#call", CAL], ["/contact#call", CAL], ["https://calendar.app.google/2vYtGvE5h3dP5b5k9", CAL], ["300+ websites delivered", "15 live builds & case studies"], ["150+ clients served worldwide", "founded 2023; founder ex-UK agency"], ["60+ agency partners", "UK/US overlap working hours"]]; function fixCms(v: unknown): unknown { if (typeof v === "string") { if (EXACT[v]) return EXACT[v]; let s = v; for (const [a, b] of PHRASE) s = s.split(a).join(b); return s; } if (Array.isArray(v)) return v.map(fixCms); if (v && typeof v === "object") return Object.fromEntries(Object.entries(v as Record<string, unknown>).map(([k, x]) => [k, fixCms(x)])); return v; } const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** A build has time to wait for a container that is restarting; a visitor does not. */
 const BUILDING = process.env.NEXT_PHASE === "phase-production-build";
@@ -140,7 +140,7 @@ export async function wpQuery<T>(query: string, { variables, tags = [], revalida
   if (!body.data) {
     throw new WpError("WordPress returned no data");
   }
-  return body.data;
+  return fixCms(body.data) as T;
 }
 
 /**

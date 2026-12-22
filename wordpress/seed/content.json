@@ -1163,7 +1163,7 @@
     "plan_key": "essential",
     "best_for": "For agencies testing unbranded delivery with their first few client projects.",
     "includes": "1 active project at a time\nWordPress and WooCommerce builds\nStandard turnaround (10–15 business days)\nUp to 5 pages per project\nMobile-responsive on every build\nEmail support, 1 business day",
-    "price_from": "£500",
+    "price_from": "$299",
     "period": "/month",
     "badge": ""
    }
@@ -1176,7 +1176,7 @@
     "plan_key": "growth",
     "best_for": "For agencies with steady, ongoing client work who need predictable capacity.",
     "includes": "Up to 3 active projects at a time\nWordPress, WooCommerce and headless Next.js\nPriority turnaround (7–10 business days)\nUp to 10 pages per project\nA named producer and shared channel\nPriority email and chat support",
-    "price_from": "£1,200",
+    "price_from": "$399",
     "period": "/month",
     "badge": "Recommended"
    }
@@ -1189,7 +1189,7 @@
     "plan_key": "premium",
     "best_for": "For agencies scaling client delivery fast without adding headcount.",
     "includes": "Up to 6 active projects at a time\nBuilds, AI automation, SEO and paid media\nFast-track turnaround (5–7 business days)\nUp to 15 pages per project\nA named producer and shared channel\nPriority support, same-day response",
-    "price_from": "£2,400",
+    "price_from": "$499",
     "period": "/month",
     "badge": ""
    }

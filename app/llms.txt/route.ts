@@ -39,7 +39,7 @@ export async function GET() {
     ...work.map((w) => `- [${w.title}](${url(`/case-studies/${w.slug}`)}): ${clean(w.summary)}`),
     "",
     "## Proof",
-    `- ${site.proof.websites} websites delivered, ${site.proof.clients} clients served worldwide, ${site.proof.agencyPartners} agency partners, and ${site.proof.caseStudies} case studies published at ${url("/case-studies")}.`,
+    `- ${site.proof.caseStudies} live builds published as case studies. Founded 2023; the founder previously worked at a UK agency (disclosed on the case-study pages).`,
     "",
     "## Pricing (starting prices, as shown on /pricing)",
     ...site.startingPrices.map((x) => `- ${x.name}: from ${x.currency === "GBP" ? "£" : "$"}${x.price.toLocaleString("en-US")}${x.unit === "month" ? "/month" : ""}`),

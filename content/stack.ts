@@ -53,7 +53,7 @@ export const engagementModels: EngagementModel[] = [
     id: "essential",
     name: "Essential",
     bestFor: "For agencies testing unbranded delivery with their first few client projects.",
-    from: "£500",
+    from: "$299",
     period: "/month",
     includes: [
       "1 active project at a time",
@@ -68,7 +68,7 @@ export const engagementModels: EngagementModel[] = [
     id: "growth",
     name: "Growth",
     bestFor: "For agencies with steady, ongoing client work who need predictable capacity.",
-    from: "£1,200",
+    from: "$399",
     period: "/month",
     includes: [
       "Up to 3 active projects at a time",
@@ -87,7 +87,7 @@ export const engagementModels: EngagementModel[] = [
     id: "premium",
     name: "Premium",
     bestFor: "For agencies scaling client delivery fast without adding headcount.",
-    from: "£2,400",
+    from: "$499",
     period: "/month",
     includes: [
       "Up to 6 active projects at a time",
