@@ -109,7 +109,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     // /work became /case-studies
     return [
-      { source: "/work", destination: "/case-studies", permanent: true },
+      { source: "/work", destination: "/case-studies", permanent: true }, { source: "/book-a-call", destination: "https://calendar.app.google/2vYtGvE5h3dP5b5k9", permanent: false }, { source: "/blog/topic/uncategorized", destination: "/blog", permanent: true }, { source: "/blog/softvoltai-is-a-software-company-that-helps-agencies-and-businesses-grow-faster-with-websites-seo-and-ai", destination: "/about", permanent: true }, { source: "/blog/softvoltai-is-a-software-company-that-helps-agencies-and-businesses-grow-faster-with-websites-seo-and-ai-solutions", destination: "/about", permanent: true },
       { source: "/services/white-label-seo", destination: "/services/white-label-seo-services", permanent: true },
       { source: "/for-agencies", destination: "/partner-programme", permanent: true },
       { source: "/tools/seo-audit", destination: "/services/technical-seo-services", permanent: true },
