@@ -1,10 +1,10 @@
 import Link from "next/link";
 const RULES: [RegExp, string, string][] = [
   [/laravel/, "/services/laravel-development", "white label Laravel development"],
-  [/shopify/, "/services/white-label-shopify-development", "white label Shopify development"],
+  [/shopify/, "/services/shopify-development", "white label Shopify development"],
   [/google-ads/, "/services/white-label-google-ads-management", "white label Google Ads management"],
   [/maintenance|malware|security|cleanup/, "/services/website-maintenance", "white label website maintenance"],
-  [/maintenance|malware/, "/services/wordpress-maintenance", "white label WordPress maintenance"],
+  [/maintenance|malware/, "/services/website-maintenance", "white label WordPress maintenance"],
   [/woocommerce|virtual-try|try-on/, "/services/woocommerce-development", "WooCommerce development"],
   [/next-js|nextjs|headless/, "/services/headless-wordpress-development", "headless WordPress development"],
   [/voice-agent|ai-voice/, "/products/softvolt-ai-voice-agent", "WordPress voice agent plugin"],
