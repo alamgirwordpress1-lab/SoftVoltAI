@@ -152,7 +152,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           {/* the editor's own HTML: headings, lists and links, styled by .prose-site */}
           <div className="prose-site mt-10" dangerouslySetInnerHTML={{ __html: routeHtml(post.content) }} />
 
-          <ProductLinks products={products} slugs={postProducts[slug]} variant="inline" />
+          <ProductLinks products={products} slugs={postProducts[slug]} variant="inline" /><RelatedServices slug={slug} />
 
           <PostComments postId={post.id} open={post.commentsOpen} comments={post.comments} copy={copy.post_comments} />
 

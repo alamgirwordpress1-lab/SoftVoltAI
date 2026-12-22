@@ -109,12 +109,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     // /work became /case-studies
     return [
-      { source: "/work", destination: "/case-studies", permanent: true },
+      { source: "/work", destination: "/case-studies", permanent: true }, { source: "/book-a-call", destination: "https://calendar.app.google/2vYtGvE5h3dP5b5k9", permanent: false }, { source: "/blog/topic/uncategorized", destination: "/blog", permanent: true }, { source: "/blog/softvoltai-is-a-software-company-that-helps-agencies-and-businesses-grow-faster-with-websites-seo-and-ai", destination: "/about", permanent: true }, { source: "/blog/softvoltai-is-a-software-company-that-helps-agencies-and-businesses-grow-faster-with-websites-seo-and-ai-solutions", destination: "/about", permanent: true },
       { source: "/services/white-label-seo", destination: "/services/white-label-seo-services", permanent: true },
       { source: "/for-agencies", destination: "/partner-programme", permanent: true },
       { source: "/tools/seo-audit", destination: "/services/technical-seo-services", permanent: true },
       // /rates became /pricing: the word agencies search for
-      { source: "/rates", destination: "/pricing", permanent: true },
+      { source: "/rates", destination: "/pricing", permanent: true },{ source: "/services/white-label-shopify-development", destination: "/services/shopify-development", permanent: true },{ source: "/services/wordpress-maintenance", destination: "/services/website-maintenance", permanent: true },{ source: "/blog/woocommerce-for-agencies-white-label-development", destination: "/blog/white-label-woocommerce-development", permanent: true },{ source: "/blog/white-label-seo-pricing-for-agencies", destination: "/blog/white-label-seo-pricing", permanent: true },
       // AI SEO Engine became AI SEO Audit, Nov 2026: the address now carries the product name
       { source: "/products/softvoltai-ai-seo-engine", destination: "/products/ai-seo-audit", permanent: true },
       // case studies moved to keyword slugs (service, client, market), Nov 2026
