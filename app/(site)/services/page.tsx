@@ -3,7 +3,7 @@ import Link from "@/components/ui/Link";
 import { PageHero } from "@/components/ui/PageHero";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { bannerProps, introProps } from "@/components/ui/copy-props";
-import { CtaBand } from "@/components/sections/CtaBand";
+import { CtaBand } from "@/components/sections/CtaBand";import { ContactForm } from "@/components/sections/ContactForm";import { contactCopy } from "@/content/copy/contact";import { getSiteChrome } from "@/lib/cms/site";
 import { servicesCopy } from "@/content/copy/services";
 import { cms } from "@/lib/cms";
 import { getCopy } from "@/lib/cms/copy";
@@ -19,11 +19,11 @@ export default async function ServicesPage() {
   const count = (ids: string[]) => pillars.filter((p) => ids.includes(p.id)).reduce((n, p) => n + p.services.length, 0);
   const total = pillars.reduce((n, p) => n + p.services.length, 0);
   // the words are the WordPress page "Services"; {count} is the number of services
-  const copy = await getCopy(servicesCopy, { count: String(total) });
+  const copy = await getCopy(servicesCopy, { count: String(total) }); const contact = await getCopy(contactCopy); const chrome = await getSiteChrome();
 
   return (
     <>
-      <PageHero
+      <section className="container-x border-b border-line py-10 md:py-14" aria-label="Service pillars and contact form"><div className="grid gap-8 lg:grid-cols-12"><div className="lg:col-span-7"><span className="eyebrow">Start here</span><h2 className="display display-md mt-3">Four pillars. Pick one, or send the brief.</h2><ul className="mt-6 grid gap-4 sm:grid-cols-2">{pillars.map((p, i) => (<li key={p.id}><Link href={"#pillar-" + p.id} className="card card-lift shadow-soft group flex h-full flex-col p-6"><span className="mono text-[11px] uppercase tracking-[0.1em] text-accent">{String(i + 1).padStart(2, "0")} · {p.services.length} services</span><h3 className="mt-3 text-xl font-semibold tracking-[-0.01em] text-ink">{p.name}</h3><p className="mt-2 text-[14px] leading-relaxed text-muted">{p.tagline}</p><span className="mono mt-auto inline-flex items-center gap-1.5 pt-5 text-[11px] uppercase tracking-[0.1em] text-accent">Explore {p.name} <span aria-hidden="true">→</span></span></Link></li>))}</ul></div><div className="lg:col-span-5"><ContactForm copy={contact.form} recaptchaKey={chrome.recaptchaSiteKey} /></div></div></section><PageHero
         crumbs={[{ name: "Services", href: "/services" }]}
         {...bannerProps(copy.banner, [
           { label: "Build", value: `${count(["build"])} services` },
