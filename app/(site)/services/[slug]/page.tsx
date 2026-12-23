@@ -77,6 +77,15 @@ export async function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }
 
+const KEYWORD_SEO: Record<string, { title: string; description: string }> = {
+  "shopify-development": { title: "White Label Shopify Development for Agencies | SoftVolt AI", description: "White label Shopify development for agencies: theme builds, custom sections and store fixes delivered under your brand, with a written scope before work starts. Book a call or get a quote." },
+  "laravel-development": { title: "White Label Laravel Agency for Agencies | SoftVolt AI", description: "A white label Laravel agency partner for web agencies: custom applications, APIs and admin panels built under your brand, with staged delivery and weekly demos. Book a call or get a quote." },
+  "white-label-google-ads-management": { title: "White Label Google Ads Management for Agencies | From $499/mo", description: "White label Google Ads management for agencies from $499/mo: campaigns managed under your brand with client-ready reporting and conversion tracking checked. Book a call or see pricing." },
+  "white-label-wordpress-development": { title: "White Label WordPress Development for Agencies | From $199", description: "White label WordPress development for agencies from $199: builds, fixes and care delivered under your brand, scoped in writing before work starts. Book a call or see pricing." },
+  "website-maintenance": { title: "White Label Website Maintenance for Agencies | SoftVolt AI", description: "White label website maintenance for agencies: updates, backups, security checks and small fixes under your brand, with monthly reporting your clients can read. Book a call or get a quote." },
+  "white-label-seo-services": { title: "White Label SEO Services for Agencies | From $199/mo", description: "White label SEO services for agencies from $199/mo: technical fixes, content and reporting under your brand, with no ranking guarantees. Book a call or see pricing." },
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -85,14 +94,15 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = await cms.getService(slug);
   if (!service) return {};
-  const seoTitle = service.seoTitle?.trim();
+  const keywordSeo = KEYWORD_SEO[service.slug];
+  const seoTitle = keywordSeo?.title ?? service.seoTitle?.trim();
   return {
     title: seoTitle ? { absolute: seoTitle } : service.title,
-    description: service.seo,
+    description: keywordSeo?.description ?? service.seo,
     alternates: { canonical: `/services/${slug}` },
     ...shareMetadata({
       title: seoTitle || `${service.title} · SoftVolt AI`,
-      description: service.seo,
+      description: keywordSeo?.description ?? service.seo,
       path: `/services/${slug}`,
     }),
   };
@@ -127,6 +137,8 @@ export default async function ServicePage({
     q: f.question,
     a: f.answer,
   }));
+  const keywordSeo = KEYWORD_SEO[slug];
+  const showFounder = ["shopify-development", "white-label-seo-services", "white-label-google-ads-management"].includes(slug);
   const body = service.body ? withHeadingIds(service.body) : null;
   const designs = designsForService(slug);
   const products = await cms.getProducts();
@@ -138,7 +150,7 @@ export default async function ServicePage({
           "@context": "https://schema.org",
           "@type": "Service",
           name: service.title,
-          description: service.seo,
+          description: keywordSeo?.description ?? service.seo,
           serviceType: service.name,
           category: service.pillarGroup.name,
           // who buys it: the service is sold to agencies, not to their clients
@@ -404,6 +416,8 @@ export default async function ServicePage({
           />
         </section>
       ) : null}
+
+      {showFounder ? (<section className="container-x border-t border-line py-14 md:py-20"><span className="eyebrow">Our founder</span><h2 className="display display-md mt-4">Founder-led, based in Dhaka</h2><p className="mt-4 max-w-3xl text-muted">SoftVolt AI is founder-led by Md Alamgir Hossen, who has built websites and software for agencies and businesses since 2015. You deal with the person responsible for delivery, and the work is presented to your clients under your brand. Read more <a className="underline" href="/about">about SoftVolt AI</a> or <a className="underline" href="/rates">see our rates</a>.</p></section>) : null}
 
       {service.agencies.length ? (
         <section
