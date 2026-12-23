@@ -1,6 +1,8 @@
 name: Fetch service hero images (one-off)
 on:
-  workflow_dispatch:
+  push:
+    branches: [cloudflare-workers]
+    paths: ['.github/workflows/fetch-service-heroes.yml']
 permissions:
   contents: write
 jobs:
