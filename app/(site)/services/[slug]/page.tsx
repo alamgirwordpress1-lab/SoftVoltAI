@@ -11,7 +11,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/content/site";
 import { shareMetadata } from "@/lib/seo/share";
 import { Rich } from "@/components/ui/Rich";
-import { getSiteChrome } from "@/lib/cms/site";
+
 import { cms } from "@/lib/cms";
 import { getCopy } from "@/lib/cms/copy";
 import { servicesCopy } from "@/content/copy/services";
@@ -127,9 +127,9 @@ export default async function ServicePage({
   const { slug } = await params;
   const service = await cms.getService(slug);
   if (!service) notFound();
-  const [process, chrome] = await Promise.all([
+  const [process] = await Promise.all([
     cms.getProcess(),
-    getSiteChrome(),
+
   ]);
   const scope = process.find((p) => p.id === "scope");
   // the words are the "Every service page" tabs on the Services page in WordPress
