@@ -24,6 +24,17 @@ import { ProductLinks } from "@/components/sections/ProductLinks";
 import { serviceProducts } from "@/content/product-links";
 import { designsForService } from "@/content/portfolios";
 
+// Self-hosted Pexels hero photos (1280x800 WebP in public/services/); see docs/image-licences.md
+const HERO_IMAGES: Record<string, { src: string; alt: string }> = {
+  dev: { src: "/services/hero-dev.webp", alt: "Developer working on code in a modern office" },
+  seo: { src: "/services/hero-seo.webp", alt: "Analytics spreadsheet on a laptop screen" },
+  "shopify-development": { src: "/services/hero-ecommerce.webp", alt: "Customer paying by card while shopping online on a laptop" },
+  "woocommerce-development": { src: "/services/hero-ecommerce.webp", alt: "Customer paying by card while shopping online on a laptop" },
+  "white-label-google-ads-management": { src: "/services/hero-ads.webp", alt: "Laptop showing advertising campaign work" },
+  "white-label-seo-services": { src: "/services/hero-seo.webp", alt: "Analytics spreadsheet on a laptop screen" },
+  "white-label-web-design": { src: "/services/hero-design.webp", alt: "Notebook and phone with design sketches on a desk" },
+};
+
 const ENTITIES: Record<string, string> = {
   amp: "&",
   nbsp: " ",
@@ -140,7 +151,8 @@ export default async function ServicePage({
   const keywordSeo = KEYWORD_SEO[slug];
   const showFounder = ["shopify-development", "white-label-seo-services", "white-label-google-ads-management"].includes(slug);
   const body = service.body ? withHeadingIds(service.body) : null;
-  const designs = designsForService(slug);
+  const designs = service.pillarGroup.name === "Build" ? designsForService(slug) : [];
+  const heroImage = HERO_IMAGES[slug] ?? (service.pillarGroup.name === "Grow" ? HERO_IMAGES.seo : HERO_IMAGES.dev);
   const products = await cms.getProducts();
 
   return (
@@ -195,6 +207,12 @@ export default async function ServicePage({
         eyebrow={top.eyebrow}
         title={service.title}
         lede={service.intro}
+        aside={
+          <figure className="overflow-hidden rounded-2xl border border-line shadow-soft">
+            {/* eslint-disable-next-line @next/next/no-img-element -- self-hosted WebP, fixed 16:10 */}
+            <img src={heroImage.src} alt={heroImage.alt} width={1280} height={800} className="aspect-[16/10] w-full object-cover" loading="eager" />
+          </figure>
+        }
         highlights={[
           {
             label: top.fact_tools,
@@ -207,12 +225,18 @@ export default async function ServicePage({
         ]}
       >
         <div className="flex flex-wrap items-center gap-3">
-          <Button href="/quote">Get a quote</Button>
-          <Button href={chrome.cta.secondary.href} variant="secondary">
-            {chrome.cta.secondary.label}
-          </Button>
+          <Button href="/pricing" variant="secondary">See pricing</Button>
+          
         </div>
       </PageHero>
+
+      <section aria-label="How white-label work runs" className="border-b border-line bg-white">
+        <div className="container-x flex flex-wrap gap-x-8 gap-y-2 py-4 text-[13px] font-medium text-muted">
+          <span>NDA-friendly — client names can wait</span>
+          <span>Your client only ever sees your agency</span>
+          <span>Fixed price agreed before work starts</span>
+        </div>
+      </section>
 
       <PageIntro
         eyebrow={top.intro_eyebrow}
