@@ -42,7 +42,7 @@ const MOVED: Record<string, string> = {
 };
 
 /** The current address for an internal link whose page has moved. */
-export function current(url: string): string { if (/calendar\.app\.google|calendar\.google\.com\/calendar\/appointments/.test(url)) return "/contact#call";
+export function current(url: string): string { if (/calendar\.app\.google/.test(url)) return "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2r-PIY1f41ZMjP61D5r0kPa-HXzW4GvSDbYoYfCbqIVa1MmOg2gp4_-L4M9P9SVG2VY0rlcITW";
   const m = url.match(/^(\/[^?#]*?)\/?([?#].*)?$/);
   if (!m) return url;
   const to = MOVED[m[1]];
