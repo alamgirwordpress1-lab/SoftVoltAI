@@ -1,4 +1,4 @@
-name: Fetch service hero images (one-off)
+name: Apply service hero UI (one-off)
 on:
   push:
     branches: [cloudflare-workers]
@@ -6,43 +6,66 @@ on:
 permissions:
   contents: write
 jobs:
-  fetch:
+  patch:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           ref: cloudflare-workers
-      - name: Download Pexels heroes as 1280x800 WebP
+      - name: Patch service template
         run: |
-          set -euo pipefail
-          mkdir -p public/services docs
-          q='?auto=compress&cs=tinysrgb&fm=webp&w=1280&h=800&fit=crop'
-          curl -fL "https://images.pexels.com/photos/36706460/pexels-photo-36706460.jpeg$q" -o public/services/hero-dev.webp
-          curl -fL "https://images.pexels.com/photos/34577/pexels-photo.jpg$q" -o public/services/hero-ecommerce.webp
-          curl -fL "https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg$q" -o public/services/hero-seo.webp
-          curl -fL "https://images.pexels.com/photos/265087/pexels-photo-265087.jpeg$q" -o public/services/hero-ads.webp
-          curl -fL "https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg$q" -o public/services/hero-design.webp
-          for f in public/services/hero-*.webp; do file "$f"; head -c4 "$f" | grep -q RIFF; test "$(stat -c%s "$f")" -gt 10000; done
-          ls -l public/services/
-      - name: Write licence log
-        run: |
-          cat > docs/image-licences.md <<'EOF'
-          # Image licences
+          python3 <<'PY'
+          import pathlib
+          p = pathlib.Path('app/(site)/services/[slug]/page.tsx')
+          s = p.read_text()
+          def rep(a, b):
+              global s
+              assert a in s, a[:80]
+              s = s.replace(a, b, 1)
+          hero = '''// Self-hosted Pexels hero photos (1280x800 WebP in public/services/); see docs/image-licences.md
+          const HERO_IMAGES: Record<string, { src: string; alt: string }> = {
+            dev: { src: "/services/hero-dev.webp", alt: "Developer working on code in a modern office" },
+            seo: { src: "/services/hero-seo.webp", alt: "Analytics spreadsheet on a laptop screen" },
+            "shopify-development": { src: "/services/hero-ecommerce.webp", alt: "Customer paying by card while shopping online on a laptop" },
+            "woocommerce-development": { src: "/services/hero-ecommerce.webp", alt: "Customer paying by card while shopping online on a laptop" },
+            "white-label-google-ads-management": { src: "/services/hero-ads.webp", alt: "Laptop showing advertising campaign work" },
+            "white-label-seo-services": { src: "/services/hero-seo.webp", alt: "Analytics spreadsheet on a laptop screen" },
+            "white-label-web-design": { src: "/services/hero-design.webp", alt: "Notebook and phone with design sketches on a desk" },
+          };
 
-          Service hero images are free Pexels photos (Pexels License: free to use, no attribution required), downloaded 2026-12-24, cropped/resized to 1280x800 (16:10) WebP and self-hosted in public/services/.
+          const ENTITIES'''
+          rep('const ENTITIES', hero)
+          rep('const designs = designsForService(slug);', 'const designs = service.pillarGroup.name === "Build" ? designsForService(slug) : [];\n  const heroImage = HERO_IMAGES[slug] ?? (service.pillarGroup.name === "Grow" ? HERO_IMAGES.seo : HERO_IMAGES.dev);')
+          aside = '''lede={service.intro}
+                  aside={
+                    <figure className="overflow-hidden rounded-2xl border border-line shadow-soft">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- self-hosted WebP, fixed 16:10 */}
+                      <img src={heroImage.src} alt={heroImage.alt} width={1280} height={800} className="aspect-[16/10] w-full object-cover" loading="eager" />
+                    </figure>
+                  }'''
+          rep('lede={service.intro}', aside)
+          rep('<Button href="/quote">Get a quote</Button>', '<Button href="/pricing" variant="secondary">See pricing</Button>')
+          rep('''<Button href={chrome.cta.secondary.href} variant="secondary">
+                      {chrome.cta.secondary.label}
+                    </Button>''', '')
+          trust = '''</PageHero>
 
-          | File | Pexels photo | Source page |
-          | --- | --- | --- |
-          | public/services/hero-dev.webp | 36706460 | https://www.pexels.com/photo/developer-working-on-code-in-a-modern-office-36706460/ |
-          | public/services/hero-ecommerce.webp | 34577 (Negative Space) | https://www.pexels.com/photo/working-macbook-computer-keyboard-34577/ |
-          | public/services/hero-seo.webp | 590022 | https://www.pexels.com/photo/close-up-photo-of-survey-spreadsheet-590022/ |
-          | public/services/hero-ads.webp | 265087 | https://www.pexels.com/photo/gray-and-black-laptop-computer-265087/ |
-          | public/services/hero-design.webp | 196644 | https://www.pexels.com/photo/notebook-beside-the-iphone-on-table-196644/ |
-          EOF
-      - name: Commit images
+                <section aria-label="How white-label work runs" className="border-b border-line bg-white">
+                  <div className="container-x flex flex-wrap gap-x-8 gap-y-2 py-4 text-[13px] font-medium text-muted">
+                    <span>NDA-friendly \u2014 client names can wait</span>
+                    <span>Your client only ever sees your agency</span>
+                    <span>Fixed price agreed before work starts</span>
+                  </div>
+                </section>'''
+          rep('</PageHero>', trust)
+          p.write_text(s)
+          print('patched')
+          PY
+      - name: Commit and remove one-off workflow
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/services docs/image-licences.md
-          git diff --cached --quiet || git commit -m "Add self-hosted Pexels service hero images (WebP) + licence log"
+          git rm -q .github/workflows/fetch-service-heroes.yml
+          git add 'app/(site)/services/[slug]/page.tsx'
+          git commit -m "Service pages: 16:10 hero image, Book a call + See pricing, trust strip; Designs gallery only on Build"
           git push origin HEAD:cloudflare-workers
