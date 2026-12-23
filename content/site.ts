@@ -31,7 +31,7 @@ export const site = {
   termsPath: "/terms-and-conditions",
   markets: ["United Kingdom", "United States", "Canada", "Australia", "European Union"],
   /** Proof shown on the homepage; keep llms.txt and schema in step with these. */
-  proof: { websites: "15", clients: "15", agencyPartners: "2023", caseStudies: 15 },
+  proof: { websites: "300+", clients: "150+", agencyPartners: "60+", caseStudies: 15 },
   /** Starting prices shown on /pricing; keep llms.txt and schema in step. */
   startingPrices: [
     { name: "Landing page", price: 99, currency: "USD", unit: "project" },
