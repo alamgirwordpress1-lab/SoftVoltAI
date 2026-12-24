@@ -9,6 +9,7 @@ import { shareMetadata } from "@/lib/seo/share";
 import { cms } from "@/lib/cms";
 import { getSiteChrome } from "@/lib/cms/site";
 
+
 /**
  * Whatever an editor publishes as a WordPress page.
  *
@@ -123,6 +124,8 @@ export default async function WordPressPage({ params }: { params: Promise<{ uri:
           <div className="prose-site max-w-none" dangerouslySetInnerHTML={{ __html: page.content }} />
         </div>
       </section>
+      {path==="/pricing"?<PricingExtraFaq/>:null}
     </>
   );
 }
+import { PricingExtraFaq } from "@/components/sections/GrowthPages";
