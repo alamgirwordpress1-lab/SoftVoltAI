@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 import { cms } from "@/lib/cms";
 
 /** Top-level paths this app owns; a WordPress page with the same slug is never reachable. */
-const RESERVED = new Set(["about", "api", "blog", "case-studies", "contact", "for", "home", "not-found", "partner-programme", "portfolios", "preview", "products", "pricing", "rates", "faq", "how-we-work", "why-softvoltai", "security", "services", "thank-you"]);
+const RESERVED = new Set(["about", "api", "blog", "case-studies", "contact", "for", "home", "not-found", "partner-programme", "portfolios", "preview", "products", "pricing", "tools", "compare", "white-label-web-design-pricing-2026", "rates", "faq", "how-we-work", "why-softvoltai", "security", "services", "thank-you"]);
 
 /**
  * When the site's own content last changed, for the times WordPress cannot say
@@ -50,7 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...products.map((p) => page(`/products/${p.slug}`, 0.7)),
     page("/case-studies", 0.8),
     ...work.map((w) => page(`/case-studies/${w.slug}`, 0.6, "monthly", caseStudyDates.get(w.slug) || updated)),
-    page("/pricing", 0.8),
+    page("/pricing", 0.8), page("/tools/white-label-margin-calculator", 0.8), page("/white-label-web-design-pricing-2026", 0.8), page("/compare/softvolt-vs-unlimitedwp", 0.7), page("/compare/softvolt-vs-wp-buffs", 0.7),
     page("/how-we-work", 0.7),
     page("/portfolios", 0.7),
     page("/why-softvoltai", 0.7),
