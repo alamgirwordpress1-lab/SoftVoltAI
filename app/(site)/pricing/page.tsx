@@ -47,7 +47,9 @@ export default async function PricingPage() {
       <div className="border-t border-line">
         <Faq faqs={pricingFaqs} copy={copy.faq} />
       </div>
+      <PricingExtraFaq />
       <CtaBand copy={copy.cta} />
     </>
   );
 }
+import { PricingExtraFaq } from "@/components/sections/GrowthPages";
