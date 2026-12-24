@@ -90,7 +90,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     // /work became /case-studies
-    return [{ source: "/work", destination: "/case-studies", permanent: true }];
+    return [{ source: "/work", destination: "/case-studies", permanent: true }, { source: "/services/local-seo", destination: "/services/local-seo-services", permanent: true }, { source: "/services/technical-seo", destination: "/services/technical-seo-services", permanent: true }];
   },
 };
 
