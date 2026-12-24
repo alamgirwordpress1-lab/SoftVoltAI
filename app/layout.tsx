@@ -75,7 +75,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={`${jakarta.variable} ${inter.variable} ${manrope.variable} ${roboto.variable}`} suppressHydrationWarning>
+    <html lang="en-US" className={`${jakarta.variable} ${inter.variable} ${manrope.variable} ${roboto.variable}`} suppressHydrationWarning>
       <head>
         {/* Before first paint: marks JS as present (the hero intro never flashes its final
             state), applies a stored dark theme (the page never flashes light) and says

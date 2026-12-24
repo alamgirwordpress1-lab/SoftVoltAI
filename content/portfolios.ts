@@ -686,6 +686,7 @@ export const portfolioDesigns: PortfolioDesign[] = [
 const SERVICE_CATEGORIES: Record<string, string[]> = {
   "woocommerce-development": ["E-commerce"],
   "shopify-development": ["E-commerce"],
+  "laravel-development": [],
   "landing-page-development": [
     "Marketing",
     "Hotels & restaurants",
@@ -751,6 +752,8 @@ export function designsForService(slug: string, count = 6): PortfolioDesign[] {
   // up to two from each category that fits the service
   for (let round = 0; round < 2; round++)
     for (const c of preferred) if (picked.length < count) take(c);
+  // mapped services show only relevant categories (no backfill)
+  if (slug in SERVICE_CATEGORIES) return picked;
   // then one from each other category in turn
   const rest = portfolioCategories.filter(
     (c) => !preferred.includes(c) && queues.get(c)?.length,

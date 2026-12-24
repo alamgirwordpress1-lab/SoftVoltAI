@@ -47,17 +47,7 @@ export function organizationSchema() {
         priceSpecification: { "@type": "PriceSpecification", minPrice: x.price, priceCurrency: x.currency },
         itemOffered: { "@type": "Service", name: x.name, provider: { "@id": orgId } },
       })),
-      ...pillars.flatMap((p) =>
-      p.services.map((s) => ({
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: s.name,
-          description: s.summary,
-          provider: { "@id": orgId },
-        },
-      }))),
-    ],
+    ],      
   };
 }
 
@@ -67,8 +57,8 @@ export function websiteSchema() {
     "@type": "WebSite",
     "@id": `${site.url}/#website`,
     url: site.url,
-    name: "SoftVolt AI", alternateName: "SoftVoltAI", brand: { "@type": "Brand", name: "SoftVolt AI" },
+    name: "SoftVolt AI", alternateName: "SoftVoltAI",
     publisher: { "@id": orgId },
-    inLanguage: "en-GB",
+    inLanguage: "en-US",
   };
 }

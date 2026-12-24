@@ -26,7 +26,7 @@ export function shareMetadata({ title, description, path, article, image }: Shar
   // own picture, and the folder's opengraph-image is then dropped. So the key
   // only exists when there is a picture to give.
   const images = image ? { images: [{ url: image, width: 1200, height: 630, alt: title }] } : {};
-  const common = { siteName: site.name, locale: "en_GB", title, description, url, ...images };
+  const common = { siteName: site.name, locale: "en_US", title, description, url, ...images };
   return {
     openGraph: article ? { ...common, type: "article", ...article } : { ...common, type: "website" },
     twitter: { card: "summary_large_image", title, description, ...images },
