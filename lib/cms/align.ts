@@ -10,7 +10,7 @@ export function alignCmsText(path: string, text: string): string {
     .replace(/per client site/g, "per site")
     .replace(/For agencies with a steady flow of client work/g, "For agencies and business owners with a steady flow of work")
     .replace(/For agencies shipping more, faster/g, "For agencies and business owners shipping more, faster");
-  if (path === "/privacy-policy") {
+  if (path.replace(/\/$/, "") === "/privacy-policy") {
     out = out
       .replace(/23 September 2026/g, "16 December 2026")
       .replace(/20 October 2026/g, "16 December 2026")
