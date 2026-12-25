@@ -24,7 +24,7 @@ export async function GET() {
     "- Founded in 2023. Senior team based in Dhaka, Bangladesh, working UK and US overlap hours.",
     "- Works with agencies (white-label, under the agency brand: mutual NDA, no contact with the agency client, a named producer, fixed-price scopes) and directly with business owners.",
     "- Services: website builds (WordPress, WooCommerce, Next.js, Laravel, Shopify, Webflow), AI and workflow automation, SEO and paid media, website care and support.",
-    "- Contact: hello@softvoltai.com",
+    "- Contact: hello@softvoltai.com, phone +8801790079711 (01790079711)",
     "",
     "## Services",
     ...services.map((s) => `- [${s.name}](${url(`/services/${s.slug}`)}): ${clean(s.summary)}`),
