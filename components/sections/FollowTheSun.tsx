@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { CityClock } from "@/lib/cms/types";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { useNow } from "@/lib/hooks/useNow";
+
 import { cn } from "@/lib/utils";
 import type { HeadingLedeCopy } from "@/lib/cms/copy-types";
 
@@ -46,8 +46,8 @@ function overlapHours(a: [number, number][], b: [number, number][]) {
   return total;
 }
 
-export function FollowTheSun({ clocks, copy }: { clocks: CityClock[]; copy: HoursCopy }) {
-  const now = useNow(30_000);
+export function FollowTheSun({ clocks, copy, initialNow }: { clocks: CityClock[]; copy: HoursCopy; initialNow?: number }) {
+  const [nowMs, setNowMs] = useState(() => initialNow ?? Date.now()); useEffect(() => { setNowMs(Date.now()); const id = window.setInterval(() => setNowMs(Date.now()), 30_000); return () => window.clearInterval(id); }, []); const now = new Date(nowMs);
 
   const rows = useMemo(() => {
     const ref = now ?? new Date();
