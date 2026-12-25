@@ -53,7 +53,7 @@ export const site = {
     "https://www.facebook.com/softvoltai/",
     "https://www.crunchbase.com/organization/softvolt-ai",
     "https://clutch.co/profile/softvolt-ai",
-    "https://www.goodfirms.co/company/softvolt-ai",
+    "https://www.goodfirms.co/company/softvolt-ai", "https://www.trustpilot.com/review/softvoltai.com", "https://g.page/r/Ce1otb74tlQ3EAI/review",
   ] as string[],
 };
 
