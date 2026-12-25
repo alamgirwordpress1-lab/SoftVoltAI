@@ -225,7 +225,7 @@ export default async function ServicePage({
         ]}
       >
         <div className="flex flex-wrap items-center gap-3">
-          <Button href="/pricing" variant="secondary">See pricing</Button>
+          <Button href="/pricing" variant="secondary">See pricing</Button> {slug === "workflow-automation" && (<span className="text-[15px] font-semibold">n8n workflow builds from $299</span>)}
           
         </div>
       </PageHero>
