@@ -116,7 +116,7 @@ const nextConfig: NextConfig = {
       // /rates became /pricing: the word agencies search for
       { source: "/rates", destination: "/pricing", permanent: true },{ source: "/services/white-label-shopify-development", destination: "/services/shopify-development", permanent: true },{ source: "/services/wordpress-maintenance", destination: "/services/website-maintenance", permanent: true },{ source: "/blog/woocommerce-for-agencies-white-label-development", destination: "/blog/white-label-woocommerce-development", permanent: true },{ source: "/blog/white-label-seo-pricing-for-agencies", destination: "/blog/white-label-seo-pricing", permanent: true },
       // AI SEO Engine became AI SEO Audit, Nov 2026: the address now carries the product name
-      { source: "/products/softvoltai-ai-seo-engine", destination: "/products/ai-seo-audit", permanent: true },
+      { source: "/products/softvoltai-ai-seo-engine", destination: "/products/ai-seo-audit", permanent: true }, { source: "/products/ai-virtual-try-on", destination: "/products/woocommerce-virtual-try-on", permanent: true },
       // case studies moved to keyword slugs (service, client, market), Nov 2026
       { source: "/case-studies/green-pathway", destination: "/case-studies/custom-wordpress-website-green-pathway-us-consultancy", permanent: true },
       { source: "/case-studies/gfc-fans-bd", destination: "/case-studies/woocommerce-store-gfc-fans-bd-bangladesh", permanent: true },
