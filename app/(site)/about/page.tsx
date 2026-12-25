@@ -90,7 +90,7 @@ export default async function AboutPage() {
       </section>
 
       <ProcessEngine steps={process} copy={copy.process} />
-      <FollowTheSun clocks={clocks} copy={copy.hours} />
+      <FollowTheSun clocks={clocks} copy={copy.hours} initialNow={Date.now()} />
       <CtaBand copy={copy.cta} />
     </>
   );
