@@ -13,6 +13,7 @@ export function organizationSchema() {
     url: site.url,
     description: site.longDescription,
     email: site.email,
+    telephone: "+8801790079711",
     // the logo search engines may show beside the name in results and knowledge panels
     logo: { "@type": "ImageObject", url: `${site.url}${site.logo.src}`, width: site.logo.width, height: site.logo.height },
     image: `${site.url}${site.logo.src}`,
@@ -21,6 +22,7 @@ export function organizationSchema() {
         "@type": "ContactPoint",
         contactType: "sales",
         email: site.email,
+        telephone: "+8801790079711",
         areaServed: site.markets,
         availableLanguage: ["en"],
       },
