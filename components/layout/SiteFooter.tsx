@@ -125,7 +125,7 @@ export function SiteFooter({ chrome }: { chrome: SiteChrome }) {
           {/* three equal columns, so this one sits in the middle of the row, not
               wherever the two beside it happen to end */}
           <p className="mono uppercase tracking-[0.1em] md:text-center">
-            {chrome.location} · <a href="mailto:hello@softvoltai.com" className="normal-case tracking-normal underline decoration-er-line underline-offset-4 transition-colors hover:text-er-ink">hello@softvoltai.com</a> · <a href="tel:+8801347724078" className="normal-case tracking-normal underline decoration-er-line underline-offset-4 transition-colors hover:text-er-ink">+880 1347-724078</a>
+            {chrome.location} · <a href="mailto:hello@softvoltai.com" className="normal-case tracking-normal underline decoration-er-line underline-offset-4 transition-colors hover:text-er-ink">hello@softvoltai.com</a> · <a href="tel:+8801790079711" className="normal-case tracking-normal underline decoration-er-line underline-offset-4 transition-colors hover:text-er-ink">+880 1790-079711</a>
           </p>
           {/* right padding keeps the legal links clear of most of the fixed voice agent button */}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3 md:justify-self-end lg:pr-12 xl:pr-64">
