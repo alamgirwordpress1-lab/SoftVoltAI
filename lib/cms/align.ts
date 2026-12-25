@@ -14,6 +14,8 @@ export function alignCmsText(path: string, text: string): string {
     out = out
       .replace(/23 September 2026/g, "16 December 2026")
       .replace(/20 October 2026/g, "16 December 2026")
+      .replace(/23 Sep 2026/g, "16 Dec 2026")
+      .replace(/20 Oct 2026/g, "16 Dec 2026")
       .replace(
         /sets no advertising cookies and no analytics cookies/g,
         "sets no advertising cookies; Google Analytics 4 analytics cookies are set only after analytics consent through the CookieYes banner (Consent Mode defaults to denied)",
