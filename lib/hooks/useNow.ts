@@ -1,8 +1,8 @@
 import { useSyncExternalStore } from "react";
 
 /**
- * The current time, re-read every `intervalMs`. The server snapshot is the
- * render-time tick, so clocks show a real time in the initial HTML instead * of a placeholder; hydration reuses that tick, then the client snapshot * takes over, so server and client never mismatch.
+ * The current time, re-read every `intervalMs`. Returns null during server
+ * rendering and hydration so clocks never mismatch between server and client.
  */
 export function useNow(intervalMs = 30_000): Date | null {
   const tick = useSyncExternalStore(
@@ -11,7 +11,7 @@ export function useNow(intervalMs = 30_000): Date | null {
       return () => window.clearInterval(id);
     },
     () => Math.floor(Date.now() / intervalMs),
-    () => Math.floor(Date.now() / intervalMs),
+    () => null,
   );
-  return new Date(tick * intervalMs);
+  return tick === null ? null : new Date();
 }
