@@ -64,7 +64,7 @@ export function FollowTheSun({ clocks, copy }: { clocks: CityClock[]; copy: Hour
     });
   }, [clocks, now]);
 
-  const nowUtc = now ? now.getUTCHours() + now.getUTCMinutes() / 60 : null;
+  const refNow = now ?? new Date(); const nowUtc = refNow.getUTCHours() + refNow.getUTCMinutes() / 60;
 
   return (
     <section id="hours" className="section section-alt" aria-labelledby="hours-title">
@@ -93,7 +93,7 @@ export function FollowTheSun({ clocks, copy }: { clocks: CityClock[]; copy: Hour
                 <div>
                   <p className="font-medium text-ink">{r.city}</p>
                   <p className="mono text-[12px] text-muted">
-                    <span suppressHydrationWarning>{now ? r.time : "--:--"}</span> · {r.offLabel}
+                    <span suppressHydrationWarning>{r.time}</span> · {r.offLabel}
                   </p>
                 </div>
                 <div className="relative h-9 rounded-md bg-raised">
