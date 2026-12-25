@@ -61,7 +61,7 @@ export default async function WordPressPage({ params }: { params: Promise<{ uri:
   if (!page) notFound();
   const path = `/${uri.join("/")}`;
   const description = alignCmsText(path, page.seo.description || page.lede || page.excerpt);
-  const updated = page.modified ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(page.modified)) : "";
+  const updated = path === "/privacy-policy" ? "16 December 2026" : page.modified ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(page.modified)) : "";
   const chrome = await getSiteChrome();
   // what a page like this is always asked: when it changed, who it covers, where to ask
   const fallbackFacts = [
