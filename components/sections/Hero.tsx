@@ -171,6 +171,6 @@ export function Hero({
           </ul>
         </div>
       </div>
-      <p className="wide-x relative pb-10 text-[13px] leading-relaxed text-muted" data-after>Disclosure: some work, results and client experience shown on this site were delivered by our founder before SoftVolt AI was founded, and are shared to show the experience behind the team. <a href="/free-seo-tools" className="font-medium text-accent underline underline-offset-4">Try our free SEO tools</a>.</p>     </section> 
+      <p className="wide-x relative pb-10 text-[13px] leading-relaxed text-muted" data-after>Disclosure: some work, results and client experience shown on this site were delivered by our founder before SoftVolt AI was founded, and are shared to show the experience behind the team. <a href="/blog/free-seo-tools" className="font-medium text-accent underline underline-offset-4">Try our free SEO tools</a>.</p>     </section> 
   );
 }
