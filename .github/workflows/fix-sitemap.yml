@@ -1,0 +1,46 @@
+name: fix-sitemap
+on:
+  workflow_dispatch:
+  push:
+    branches: [cloudflare-workers]
+    paths: [".github/workflows/fix-sitemap.yml"]
+permissions:
+  contents: write
+jobs:
+  fix:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cloudflare-workers
+          fetch-depth: 0
+      - name: Restore sitemap and add new routes
+        run: |
+          git show a0b0b1e:app/sitemap.ts > app/sitemap.ts
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path("app/sitemap.ts"); t=p.read_text()
+          assert '"compare",' in t
+          t=t.replace('"compare",','"compare", "resources",',1)
+          old='page("/pricing", 0.8),'
+          assert old in t
+          add=old+' page("/services/white-label-wordpress-services", 0.9), page("/services/white-label-wordpress-maintenance", 0.9), page("/resources", 0.8), page("/tools/free-wordpress-health-check", 0.8), page("/compare/softvolt-vs-gowp", 0.7), page("/compare/softvolt-vs-seahawk", 0.7),'
+          p.write_text(t.replace(old,add,1))
+          PY
+          wc -c app/sitemap.ts; tail -5 app/sitemap.ts
+      - name: Commit sitemap fix
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/sitemap.ts
+          git diff --cached --quiet || git commit -m "Restore sitemap and add competitor routes"
+          git push origin cloudflare-workers
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm build
