@@ -1,0 +1,59 @@
+name: fix-pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [cloudflare-workers]
+    paths: [".github/workflows/fix-pages.yml"]
+permissions:
+  contents: write
+jobs:
+  fix:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cloudflare-workers
+      - name: Rewrite new pages with repo metadata pattern
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          pages=[
+           ("app/(site)/compare/softvolt-vs-gowp/page.tsx","SoftVolt AI vs GoWP: White-Label WordPress Compared","SoftVolt AI vs GoWP compared: white-label WordPress maintenance, builds, pricing models and best fit for agencies.","/compare/softvolt-vs-gowp","CompetitorCompare","gowp",'<CompetitorCompare kind="gowp" />',""),
+           ("app/(site)/compare/softvolt-vs-seahawk/page.tsx","SoftVolt AI vs Seahawk: White-Label WordPress Compared","SoftVolt AI vs Seahawk compared: white-label WordPress development, maintenance, SEO, Google Ads, Shopify and Laravel for agencies.","/compare/softvolt-vs-seahawk","CompetitorCompare","seahawk",'<CompetitorCompare kind="seahawk" />',""),
+           ("app/(site)/services/white-label-wordpress-maintenance/page.tsx","White-Label WordPress Maintenance for Agencies","Resell white-label WordPress maintenance: updates, backups, security, edits and reporting under your brand. Care plans from $99/month.","/services/white-label-wordpress-maintenance","MaintenancePage","maintenance","<MaintenancePage />",'const service={"@context":"https://schema.org","@type":"Service",name:"White-Label WordPress Maintenance",serviceType:"WordPress maintenance",provider:{"@type":"Organization",name:"SoftVolt AI",url:"https://www.softvoltai.com"},areaServed:"Worldwide",offers:{"@type":"Offer",price:"99",priceCurrency:"USD",url:"https://www.softvoltai.com/pricing"}};'),
+           ("app/(site)/services/white-label-wordpress-services/page.tsx","White-Label WordPress Services for Agencies","White-label WordPress development, maintenance, SEO, Google Ads, Shopify and Laravel services for agencies. Builds from $99, care from $99/month.","/services/white-label-wordpress-services","HubPage","hub","<HubPage />",'const service={"@context":"https://schema.org","@type":"Service",name:"White-Label WordPress Services",serviceType:"White-label WordPress, SEO, Google Ads, Shopify and Laravel services",provider:{"@type":"Organization",name:"SoftVolt AI",url:"https://www.softvoltai.com"},areaServed:"Worldwide"};'),
+           ("app/(site)/tools/free-wordpress-health-check/page.tsx","Free WordPress Health Check for Agencies","Free WordPress health check: score backups, updates, security, speed, SEO and maintenance in minutes. No account needed.","/tools/free-wordpress-health-check","HealthCheckPage","health","<HealthCheckPage />",'const service={"@context":"https://schema.org","@type":"WebApplication",name:"Free WordPress Health Check",applicationCategory:"BusinessApplication",operatingSystem:"Web",offers:{"@type":"Offer",price:"0",priceCurrency:"USD"}};'),
+           ("app/(site)/resources/page.tsx","Free White-Label Agency Resources and Tools","Free tools and guides for white-label agencies: WordPress health check, margin calculator, comparisons, pricing and priority services.","/resources","ResourcesPage","resources","<ResourcesPage />",'const service={"@context":"https://schema.org","@type":"ItemList",name:"Free White-Label Agency Resources"};'),
+          ]
+          for path,title,desc,url,comp,faq,jsx,extra in pages:
+              schema='<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />'
+              if extra:
+                  schema='<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(service) }} />'+schema
+              code=f'''import type {{ Metadata }} from "next";
+          import {{ {comp}, competitorFaqs }} from "@/components/sections/CompetitorPages";
+          const title = "{title}";
+          const description = "{desc}";
+          export const metadata: Metadata = {{ title, description, alternates: {{ canonical: "{url}" }}, openGraph: {{ title, description, url: "{url}" }} }};
+          const faq = {{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: competitorFaqs.{faq}.map((f) => ({{ "@type": "Question", name: f.q, acceptedAnswer: {{ "@type": "Answer", text: f.a }} }})) }};
+          {extra}
+          export default function Page() {{ return (<>{schema}{jsx}</>); }}
+          '''
+              pathlib.Path(path).write_text(code)
+          print("rewrote",len(pages))
+          PY
+      - name: Commit page fixes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app
+          git diff --cached --quiet || git commit -m "Fix new page metadata and schema imports"
+          git push origin cloudflare-workers
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm build
