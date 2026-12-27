@@ -17,7 +17,7 @@ jobs:
           fetch-depth: 0
       - name: Restore sitemap and add new routes
         run: |
-          git show a0b0b1e:app/sitemap.ts > app/sitemap.ts
+          git show 8b3afe7^:app/sitemap.ts > app/sitemap.ts
           python3 - <<'PY'
           import pathlib
           p=pathlib.Path("app/sitemap.ts"); t=p.read_text()
@@ -44,3 +44,4 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm build
+
