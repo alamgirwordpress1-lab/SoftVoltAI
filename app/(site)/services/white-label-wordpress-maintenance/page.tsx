@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { MaintenancePage, competitorFaqs } from "@/components/sections/CompetitorPages";
+import { MaintenancePage } from "@/components/sections/CompetitorPages";
+import { competitorFaqs } from "@/content/competitor-faqs";
 const title = "White-Label WordPress Maintenance for Agencies";
 const description = "Resell white-label WordPress maintenance: updates, backups, security, edits and reporting under your brand. Care plans from $99/month.";
 export const metadata: Metadata = { title, description, alternates: { canonical: "/services/white-label-wordpress-maintenance" }, openGraph: { title, description, url: "/services/white-label-wordpress-maintenance" } };

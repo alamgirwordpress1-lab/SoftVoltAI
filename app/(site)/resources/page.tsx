@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ResourcesPage, competitorFaqs } from "@/components/sections/CompetitorPages";
+import { ResourcesPage } from "@/components/sections/CompetitorPages";
+import { competitorFaqs } from "@/content/competitor-faqs";
 const title = "Free White-Label Agency Resources and Tools";
 const description = "Free tools and guides for white-label agencies: WordPress health check, margin calculator, comparisons, pricing and priority services.";
 export const metadata: Metadata = { title, description, alternates: { canonical: "/resources" }, openGraph: { title, description, url: "/resources" } };

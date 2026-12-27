@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { HealthCheckPage, competitorFaqs } from "@/components/sections/CompetitorPages";
+import { HealthCheckPage } from "@/components/sections/CompetitorPages";
+import { competitorFaqs } from "@/content/competitor-faqs";
 const title = "Free WordPress Health Check for Agencies";
 const description = "Free WordPress health check: score backups, updates, security, speed, SEO and maintenance in minutes. No account needed.";
 export const metadata: Metadata = { title, description, alternates: { canonical: "/tools/free-wordpress-health-check" }, openGraph: { title, description, url: "/tools/free-wordpress-health-check" } };
