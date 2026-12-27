@@ -1,0 +1,48 @@
+name: fix-faq
+on:
+  workflow_dispatch:
+  push:
+    branches: [cloudflare-workers]
+    paths: [".github/workflows/fix-faq.yml"]
+permissions:
+  contents: write
+jobs:
+  fix:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cloudflare-workers
+      - name: Move FAQ data to server-safe content file
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          p=pathlib.Path("components/sections/CompetitorPages.tsx"); t=p.read_text()
+          m=re.search(r"export const competitorFaqs = \{.*?\n\};\n", t, re.S)
+          assert m, "faq block not found"
+          pathlib.Path("content/competitor-faqs.ts").write_text(m.group(0))
+          t=t.replace(m.group(0),"")
+          t=t.replace('import { useState } from "react";','import { useState } from "react";\nimport { competitorFaqs } from "@/content/competitor-faqs";',1)
+          p.write_text(t)
+          for f in pathlib.Path("app").rglob("page.tsx"):
+              s=f.read_text()
+              if "competitorFaqs" in s and "CompetitorPages" in s:
+                  s=re.sub(r'import \{ ([A-Za-z]+), competitorFaqs \} from "@/components/sections/CompetitorPages";', r'import { \1 } from "@/components/sections/CompetitorPages";\nimport { competitorFaqs } from "@/content/competitor-faqs";', s)
+                  f.write_text(s); print("updated",f)
+          PY
+      - name: Commit FAQ fix
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app components content
+          git diff --cached --quiet || git commit -m "Move competitor FAQs to server-safe content file"
+          git push origin cloudflare-workers
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm build
