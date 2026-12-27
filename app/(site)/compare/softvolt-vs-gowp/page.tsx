@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { JsonLd } from "@/components/seo/JsonLd";
 import { CompetitorCompare, competitorFaqs } from "@/components/sections/CompetitorPages";
-import { buildMetadata } from "@/lib/seo/titles";
-import { faqSchema } from "@/lib/seo/schema";
-const title="SoftVolt AI vs GoWP: White-Label WordPress Compared";
-const description="SoftVolt AI vs GoWP compared: white-label WordPress maintenance, builds, pricing models and best fit for agencies.";
-export const metadata: Metadata = buildMetadata({title,description,path:"/compare/softvolt-vs-gowp"});
-export default function Page(){return(<><JsonLd data={faqSchema(competitorFaqs.gowp)}/><CompetitorCompare kind="gowp"/></>);}
+const title = "SoftVolt AI vs GoWP: White-Label WordPress Compared";
+const description = "SoftVolt AI vs GoWP compared: white-label WordPress maintenance, builds, pricing models and best fit for agencies.";
+export const metadata: Metadata = { title, description, alternates: { canonical: "/compare/softvolt-vs-gowp" }, openGraph: { title, description, url: "/compare/softvolt-vs-gowp" } };
+const faq = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: competitorFaqs.gowp.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
+
+export default function Page() { return (<><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} /><CompetitorCompare kind="gowp" /></>); }
