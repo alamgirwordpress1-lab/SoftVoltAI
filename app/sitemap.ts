@@ -2,10 +2,8 @@ import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
 import { cms } from "@/lib/cms";
 
-
 /** Top-level paths this app owns; a WordPress page with the same slug is never reachable. */
 const RESERVED = new Set(["about", "api", "blog", "case-studies", "contact", "for", "home", "not-found", "partner-programme", "portfolios", "preview", "products", "pricing", "tools", "compare", "resources", "white-label-web-design-pricing-2026", "rates", "faq", "how-we-work", "why-softvoltai", "security", "services", "thank-you"]);
-
 
 /**
  * When the site's own content last changed, for the times WordPress cannot say
@@ -15,10 +13,8 @@ const RESERVED = new Set(["about", "api", "blog", "case-studies", "contact", "fo
  */
 const CONTENT_UPDATED = "2026-10-16";
 
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [services, agencyTypes, products, work, wp] = await Promise.all([cms.getServices(), cms.getAgencyTypes(), cms.getProducts(), cms.getWork(), cms.getWpSlugs()]);
-
 
   // the newest edit anywhere in WordPress stands for the hub and designed pages,
   // which list or quote that content; without WordPress, the date above
@@ -27,13 +23,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((modified) => !Number.isNaN(Date.parse(modified)));
   const updated = dates.reduce((newest, modified) => (Date.parse(modified) > Date.parse(newest) ? modified : newest), dates[0] ?? CONTENT_UPDATED);
 
-
   /** Each entry's own modified date, by slug, for the pages built from one WordPress entry. */
   const modifiedBySlug = (entries: { slug: string; modified: string }[] | undefined) => new Map((entries ?? []).filter((e) => e.modified).map((e) => [e.slug, e.modified]));
   const serviceDates = modifiedBySlug(wp?.services);
   const agencyTypeDates = modifiedBySlug(wp?.agencyTypes);
   const caseStudyDates = modifiedBySlug(wp?.caseStudies);
-
 
   const page = (path: string, priority: number, changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] = "monthly", lastModified: Date | string = updated) => ({
     url: `${site.url}${path}`,
@@ -41,7 +35,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency,
     priority,
   });
-
 
   // Posts and pages live only in WordPress, so their own modified dates are the
   // honest lastModified; so are a service's, an agency type's and a case study's.
@@ -67,3 +60,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page("/about", 0.5),
     page("/contact", 0.8),
     page("/quote", 0.8),
+    ...(posts.length ? [page("/blog", 0.6, "weekly")] : []),
+    ...posts.map((p) => page(`/blog/${p.slug}`, 0.5, "monthly", p.modified || updated)),
+    ...wpPages.map((p) => page(p.uri, 0.4, "monthly", p.modified || updated)),
+  ];
+}
