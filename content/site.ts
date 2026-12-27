@@ -96,7 +96,7 @@ export const legalLinks = [
 ];
 
 export const resourceLinks = [
-  { label: "All services", href: "/services" },
+  { label: "All services", href: "/services" },   { label: "White-label WordPress services", href: "/services/white-label-wordpress-services" },   { label: "White-label WordPress maintenance", href: "/services/white-label-wordpress-maintenance" },   { label: "Free WordPress health check", href: "/tools/free-wordpress-health-check" },   { label: "Free agency resources", href: "/resources" },
   { label: "Agency solutions", href: "/for" },
   // Case studies and Pricing are in the main menu already, so this column carries the design gallery instead
   { label: "Portfolios", href: "/portfolios" },
