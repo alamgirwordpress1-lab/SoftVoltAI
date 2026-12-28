@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const description = metaDescription(post.seo.description, post.excerpt);
   // the SEO title an editor wrote in Yoast is used as written: it is shorter than
   // the headline and says it differently, so the tab and the H1 are not one line twice
-  const seoTitle = customSeoTitle(post.seo.title, post.title);
+  const seoTitle = customSeoTitle(post.seo.title, post.title, post.slug);
   return {
     // Google shows about 60 characters; a long post title drops the " · SoftVolt AI" suffix instead of being cut off
     title: seoTitle ? { absolute: seoTitle } : post.title.length > 46 ? { absolute: post.title } : post.title,
