@@ -30,7 +30,7 @@ const DEFAULTS: [string, string][] = [
 ];
 export function RelatedServices({ slug }: { slug: string }) {
   const seen = new Set<string>();
-  const links = [...RULES.filter(([re]) => re.test(slug)).map(([, href, label]) => [href, label] as [string, string]), ...DEFAULTS].filter(([href]) => !href.endsWith(`/${slug}`) && !seen.has(href) && seen.add(href)).slice(0, 4);
+  const links = [...RULES.filter(([re]) => re.test(slug)).map(([, href, label]) => [href, label] as [string, string]), ...DEFAULTS].filter(([href]) => href !== `/blog/${slug}` && !seen.has(href) && seen.add(href)).slice(0, 4);
   return (
     <nav aria-label="Related services" className="mt-12 rounded-2xl border border-line bg-surface p-6">
       <h2 className="text-lg font-semibold">Related services</h2>
