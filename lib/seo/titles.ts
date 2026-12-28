@@ -32,7 +32,7 @@ export function customSeoTitle(yoastTitle: string | null | undefined, entryTitle
   const trimmed = (yoastTitle ?? "")
     .replace(/\s+/g, " ")
     .trim()
-    .replace(new RegExp(`\\s*[\u2014\u2013|:\\u00b7]\\s*${brand}$`, "i"), "")
+    .replace(new RegExp(`\\s*[-\u2014\u2013|:\\u00b7]\\s*${brand}$`, "i"), "")
     .trim();
   if (!trimmed) return "";
   return trimmed.toLowerCase() === entryTitle.replace(/\s+/g, " ").trim().toLowerCase() ? "" : trimmed;
