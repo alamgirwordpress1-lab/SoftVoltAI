@@ -1,10 +1,18 @@
 import Link from "next/link";
+// Striking-distance internal links (Search Console, 3 months to 2026-12-29).
+// Specific query anchors first; first rule for an href wins.
 const RULES: [RegExp, string, string][] = [
+  [/shopify.*(design|agency|store)/, "/services/shopify-development", "white label Shopify web design"],
+  [/laravel.*agency/, "/services/laravel-development", "white label Laravel development agency"],
   [/laravel/, "/services/laravel-development", "white label Laravel development"],
   [/shopify/, "/services/shopify-development", "white label Shopify development"],
   [/google-ads/, "/services/white-label-google-ads-management", "white label Google Ads management"],
+  [/cro|conversion/, "/services/conversion-rate-optimisation", "white label CRO agency"],
+  [/domain|migration|rebrand|redirect|301/, "/blog/domain-change-seo-rankings-backlinks", "domain change SEO: rankings and backlinks"],
+  [/domain|migration|rebrand|redirect|301/, "/services/website-migration", "website migration without losing rankings"],
+  [/seo.*(pricing|rates|cost)|pricing.*seo/, "/blog/white-label-seo-pricing", "white label SEO pricing"],
+  [/seo-tools|free-seo|keyword-research|backlink/, "/blog/free-seo-tools", "75 free SEO tools for 2026"],
   [/maintenance|malware|security|cleanup/, "/services/website-maintenance", "white label website maintenance"],
-  [/maintenance|malware/, "/services/website-maintenance", "white label WordPress maintenance"],
   [/woocommerce|virtual-try|try-on/, "/services/woocommerce-development", "WooCommerce development"],
   [/next-js|nextjs|headless/, "/services/headless-wordpress-development", "headless WordPress development"],
   [/voice-agent|ai-voice/, "/products/softvolt-ai-voice-agent", "WordPress voice agent plugin"],
@@ -17,12 +25,12 @@ const RULES: [RegExp, string, string][] = [
 const DEFAULTS: [string, string][] = [
   ["/services/white-label-wordpress-development", "white label WordPress development"],
   ["/services/white-label-seo-services", "white label SEO services for agencies"],
-  ["/services/website-maintenance", "white label website maintenance"],
+  ["/services/white-label-google-ads-management", "white label Google Ads management"],
   ["/quote", "send a brief for a fixed-price quote"],
 ];
 export function RelatedServices({ slug }: { slug: string }) {
   const seen = new Set<string>();
-  const links = [...RULES.filter(([re]) => re.test(slug)).map(([, href, label]) => [href, label] as [string, string]), ...DEFAULTS].filter(([href]) => !seen.has(href) && seen.add(href)).slice(0, 4);
+  const links = [...RULES.filter(([re]) => re.test(slug)).map(([, href, label]) => [href, label] as [string, string]), ...DEFAULTS].filter(([href]) => !href.endsWith(`/${slug}`) && !seen.has(href) && seen.add(href)).slice(0, 4);
   return (
     <nav aria-label="Related services" className="mt-12 rounded-2xl border border-line bg-surface p-6">
       <h2 className="text-lg font-semibold">Related services</h2>
