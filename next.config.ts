@@ -132,7 +132,10 @@ const nextConfig: NextConfig = {
       ...Object.entries(UNNAMED_CASE_STUDIES).flatMap(([to, from]) =>
         from.map((old) => ({ source: `/case-studies/${old}`, destination: `/case-studies/${to}`, permanent: true })),
       ),
+      {source:"/blog/how-to-grow-your-online-audience-organically",destination:"/services/white-label-seo-services",permanent:true},
     ];
+
+  
   },
 };
 
