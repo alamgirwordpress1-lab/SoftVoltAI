@@ -133,8 +133,9 @@ const nextConfig: NextConfig = {
         from.map((old) => ({ source: `/case-studies/${old}`, destination: `/case-studies/${to}`, permanent: true })),
       ),
       {source:"/blog/how-to-grow-your-online-audience-organically",destination:"/services/white-label-seo-services",permanent:true},
+      {source:"/terms",destination:"/terms-and-conditions",permanent:true},
+      {source:"/privacy",destination:"/privacy-policy",permanent:true},
     ];
-
   
   },
 };
