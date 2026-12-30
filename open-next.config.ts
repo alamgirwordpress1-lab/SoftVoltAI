@@ -24,3 +24,4 @@ export default defineCloudflareConfig({
   incrementalCache: staticAssetsIncrementalCache,
   enableCacheInterception: true,
 });
+// CMS refresh redeploy 2026-12-31: pick up updated terms (Freemius refunds).
