@@ -21,7 +21,7 @@ import { copyMetadata } from "@/lib/cms/meta";
 import { getSiteChrome } from "@/lib/cms/site";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return copyMetadata(homeCopy, { absoluteTitle: true });
+  const meta = await copyMetadata(homeCopy, { absoluteTitle: true }); return { ...meta, title: { absolute: "SoftVolt AI: Websites, SEO & AI for Agencies & Owners" }, openGraph: { ...meta.openGraph, title: "SoftVolt AI: Websites, SEO & AI for Agencies & Owners" } };
 }
 
 export default async function HomePage() {
