@@ -128,3 +128,4 @@ export default async function WordPressPage({ params }: { params: Promise<{ uri:
     </>
   );
 }
+// CMS refresh 2026-12-31: rebuilt so updated WordPress pages (terms) are fetched fresh.
