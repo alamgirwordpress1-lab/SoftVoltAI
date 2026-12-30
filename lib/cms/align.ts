@@ -23,6 +23,11 @@ export function alignCmsText(path: string, text: string): string {
       .replace(/Vercel hosts the website/g, "Cloudflare Workers hosts the website")
       .replace(/\bVercel\b/g, "Cloudflare");
   }
+  if (path.replace(/\/$/, "") === "/terms-and-conditions") {
+    out = out
+      .replace(/22 September 2026/g, "30 December 2026")
+      .replace(/22 Sep 2026/g, "30 Dec 2026");
+  }
   return out;
 }
 
