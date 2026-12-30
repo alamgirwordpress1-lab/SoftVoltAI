@@ -91,7 +91,7 @@ export default async function WordPressPage({ params }: { params: Promise<{ uri:
         crumbs={[{ name: page.title, href: path }]}
         eyebrow={page.eyebrow || "SoftVolt AI"}
         title={page.heading || page.title}
-        lede={page.lede || undefined}
+        lede={page.lede ? alignCmsText(path, page.lede) : undefined}
         highlights={page.facts.length ? page.facts : fallbackFacts}
       />
 
@@ -129,3 +129,4 @@ export default async function WordPressPage({ params }: { params: Promise<{ uri:
   );
 }
 // CMS refresh 2026-12-31: rebuilt so updated WordPress pages (terms) are fetched fresh.
+// Rebuild 2026-12-31: deploy terms hero date alignment (30 December 2026).
