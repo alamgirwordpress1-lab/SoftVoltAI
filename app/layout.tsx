@@ -39,10 +39,10 @@ const roboto = Roboto({
   display: "swap",
 });
 
-const title = "Websites, SEO and AI for agencies and business owners · SoftVolt AI";
+const title = "Websites, SEO & AI for Agencies & Owners · SoftVolt AI";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(site.url),  authors: [{ name: "Md Alamgir Hossen", url: "https://www.linkedin.com/in/alamgirhossen24/" }],  creator: "Md Alamgir Hossen",
   title: {
     default: title,
     template: "%s · SoftVolt AI",
