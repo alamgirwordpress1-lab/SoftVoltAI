@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { HubPage } from "@/components/sections/CompetitorPages";
+import { HubPage } from "@/components/sections/WordPressCarePages";
 import { competitorFaqs } from "@/content/competitor-faqs";
 const title = "White-Label WordPress Services for Agencies";
 const description = "White-label WordPress development, maintenance, SEO, Google Ads, Shopify and Laravel services for agencies. Builds from $99, care from $99/month.";

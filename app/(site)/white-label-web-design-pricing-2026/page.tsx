@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PricingGuide } from "@/components/sections/GrowthPages";
-export const metadata: Metadata = { title: "White Label Web Design Pricing 2026", description: "Published white label pricing compared: SoftVolt AI builds from $99 and team from $299/mo, UnlimitedWP $747-$2,997/mo, WP Buffs $89-$359/mo per site, White Label Agency SEO $650-$3,000/mo.", alternates: { canonical: "/white-label-web-design-pricing-2026" } };
+export const metadata: Metadata = { title: "White Label Web Design Pricing 2026", description: "Published white label prices compared: SoftVolt AI from $99, UnlimitedWP from $747/mo, WP Buffs from $89/mo and White Label Agency SEO from $650/mo.", alternates: { canonical: "/white-label-web-design-pricing-2026" } };
 const faqs = [
 { q: "How much does white label web design cost in 2026?", a: "Published prices vary by model. SoftVolt AI builds start at $99 for a landing page and $199 for a website build, with a dedicated team at $299-$499/month. UnlimitedWP lists white-label plans at $747-$2,997/month, WP Buffs care plans at $89-$359/month per site, and White Label Agency SEO at $650-$3,000/month. Always compare scope, not just price." },
 { q: "Is a fixed-price build or a monthly team cheaper?", a: "A fixed-price build suits one defined website. A monthly team suits a steady flow of tasks across clients, because the same hours can cover builds, edits, SEO and support. Use the margin calculator to model both against your resale price." },

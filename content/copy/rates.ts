@@ -85,7 +85,7 @@ export const ratesCopy = page("rates", "/pricing", "Pricing", {
       { name: "Business website", best_for: "Design and build together, when your client has no design yet.", price: "$299", badge: "Popular", includes: ["Design and build, up to 8 templates", "Copy placement and SEO setup", "Forms, analytics and consent"] },
       { name: "Redesign and migration", best_for: "A new site that keeps the old one's rankings.", price: "$249", includes: ["Every old URL mapped and redirected", "Titles, meta and schema carried over", "Launch checks in Search Console"] },
       { name: "WooCommerce store", best_for: "A store built from your approved design.", price: "$399", includes: ["Products, payments and shipping", "Order emails in the client's brand", "Checkout tested end to end"] },
-      { name: "Headless WordPress + Next.js", best_for: "WordPress editing with a Next.js front end that loads fast and scores well.", price: "$499+", includes: ["Next.js front end on Vercel or Cloudflare", "Preview and publish from WordPress", "Our own NexWordX builder available"] },
+      { name: "Headless WordPress + Next.js", best_for: "WordPress editing with a Next.js front end that loads fast and scores well.", price: "$499+", includes: ["Next.js front end on Vercel or Cloudflare", "Preview and publish from WordPress", "Our own Nexwordx builder available"] },
     ],
   }),
 

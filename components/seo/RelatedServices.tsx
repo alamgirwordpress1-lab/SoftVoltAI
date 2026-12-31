@@ -12,6 +12,7 @@ const RULES: [RegExp, string, string][] = [
   [/domain|migration|rebrand|redirect|301/, "/services/website-migration", "website migration without losing rankings"],
   [/seo.*(pricing|rates|cost)|pricing.*seo/, "/blog/white-label-seo-pricing", "white label SEO pricing"],
   [/seo-tools|free-seo|keyword-research|backlink/, "/blog/free-seo-tools", "75 free SEO tools for 2026"],
+  [/maintenance|wordpress-(update|error)|malware|security|cleanup/, "/services/white-label-wordpress-maintenance", "white label WordPress maintenance"],
   [/maintenance|malware|security|cleanup/, "/services/website-maintenance", "white label website maintenance"],
   [/woocommerce|virtual-try|try-on/, "/services/woocommerce-development", "WooCommerce development"],
   [/next-js|nextjs|headless/, "/services/headless-wordpress-development", "headless WordPress development"],

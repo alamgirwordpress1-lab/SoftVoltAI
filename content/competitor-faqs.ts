@@ -14,6 +14,8 @@ export const competitorFaqs = {
     { q: "How much does white-label WordPress maintenance cost?", a: "SoftVolt care plans start at $99/month, with Grow at $199/month and Grow + AI at $299/month. See the pricing page for current scope." },
     { q: "Will my clients know SoftVolt does the work?", a: "No. Delivery and reporting are white-label under your agency brand, and you keep the client relationship." },
     { q: "Can maintenance cover WooCommerce stores?", a: "Yes. WooCommerce updates, checkout checks and store edits can be included when they are written into the agreed scope." },
+    { q: "Can you take over a site another developer built?", a: "Yes. We audit it first: plugins and versions, hosting, backups, security and speed. You get the findings in writing, with any one-off fixes priced separately, so the monthly plan starts from a known state." },
+    { q: "Is there a contract or a discount for many sites?", a: "Plans run month to month, per site, and you can cancel any time. Ten sites or more on the same plan get 10% off." },
   ],
   hub: [
     { q: "What are white-label WordPress services?", a: "WordPress development, maintenance, support, SEO and related production delivered by a partner under your agency brand, so you can resell it without hiring in-house." },

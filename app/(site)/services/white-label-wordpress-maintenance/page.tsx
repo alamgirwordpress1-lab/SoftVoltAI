@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { MaintenancePage } from "@/components/sections/CompetitorPages";
+import { MaintenancePage } from "@/components/sections/WordPressCarePages";
 import { competitorFaqs } from "@/content/competitor-faqs";
 const title = "White-Label WordPress Maintenance for Agencies";
 const description = "Resell white-label WordPress maintenance: updates, backups, security, edits and reporting under your brand. Care plans from $99/month.";

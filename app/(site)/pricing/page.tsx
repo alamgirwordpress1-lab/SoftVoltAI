@@ -14,7 +14,10 @@ import { copyMetadata } from "@/lib/cms/meta";
 import { getSiteChrome } from "@/lib/cms/site";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return copyMetadata(ratesCopy);
+  const title = "White-Label Web, SEO and AI Pricing";
+  const description = "Prices in USD: websites from $99, care plans from $99 a month, SEO from $199 a month and AI agents from $149 a month. White-label, or direct for owners.";
+  const meta = await copyMetadata(ratesCopy);
+  return { ...meta, title, description, openGraph: { ...meta.openGraph, title, description }, twitter: { ...meta.twitter, title, description } };
 }
 
 export default async function PricingPage() {
