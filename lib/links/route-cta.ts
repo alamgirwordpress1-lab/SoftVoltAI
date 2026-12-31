@@ -26,6 +26,15 @@ const CONTACT_WORDS = /\b(call|question|contact|ask|talk|support|message)\b/i;
 const MOVED: Record<string, string> = {
   "/rates": "/pricing",
   "/work": "/case-studies",
+  "/free-seo-tools": "/blog/free-seo-tools",
+  "/services/white-label-laravel-development": "/services/laravel-development",
+  "/services/white-label-shopify-development": "/services/shopify-development",
+  "/services/wordpress-maintenance": "/services/website-maintenance",
+  "/products/ai-guardwall": "/products/softvoltai-bodyguard",
+  "/products/ai-virtual-try-on": "/products/woocommerce-virtual-try-on",
+  "/blog/woocommerce-for-agencies-white-label-development": "/blog/white-label-woocommerce-development",
+  "/blog/white-label-seo-pricing-for-agencies": "/blog/white-label-seo-pricing",
+  "/blog/how-to-grow-your-online-audience-organically": "/blog/grow-social-media-audience-organically",
   "/products/softvoltai-ai-seo-engine": "/products/ai-seo-audit",
   "/case-studies/seo-agency-in-essex":
     "/case-studies/technical-seo-wordpress-site-uk-seo-agency",
@@ -46,7 +55,9 @@ export function current(url: string): string { if (/calendar\.app\.google/.test(
   const m = url.match(/^(\/[^?#]*?)\/?([?#].*)?$/);
   if (!m) return url;
   const to = MOVED[m[1]];
-  return to ? to + (m[2] ?? "") : url;
+  if (to) return to + (m[2] ?? "");
+  // pages have no trailing slash (Next redirects it); the static /portfolio demos do
+  return m[1] !== "/" && !m[1].startsWith("/portfolio/") ? m[1] + (m[2] ?? "") : url;
 }
 
 /** Is this an address on the plain contact page (not the call booking)? */

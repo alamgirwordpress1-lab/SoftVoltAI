@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BlogPage() {
-  const posts = await cms.getPosts(24);
+  const posts = await cms.getPosts(100);
   // the words are the WordPress page "Blog"; {count} is the number of posts
   const copy = await getCopy(blogCopy, { count: String(posts.length) });
 

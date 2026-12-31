@@ -11,7 +11,7 @@ import { copyMetadata } from "@/lib/cms/meta";
 import { ServiceArt, pillarArt } from "@/components/illustrations/ServiceArt";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { ...copyMetadata(servicesCopy), title: "White-label web development, SEO and AI services for agencies" };
+  return { ...(await copyMetadata(servicesCopy)), title: "White-label web development, SEO and AI services for agencies" };
 }
 
 export default async function ServicesPage() {

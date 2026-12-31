@@ -65,8 +65,9 @@ export function BlogList({
       </div>
 
       <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {shown.slice(0, limit).map((post, i) => (
-          <li key={post.slug} data-reveal style={{ ["--reveal-delay" as string]: `${(i % 3) * 80}ms` }}>
+        {/* every card is in the HTML so crawlers find each post; the ones past the limit are only hidden */}
+        {shown.map((post, i) => (
+          <li key={post.slug} hidden={i >= limit} data-reveal style={{ ["--reveal-delay" as string]: `${(i % 3) * 80}ms` }}>
             <article className="card card-lift shadow-soft group relative flex h-full cursor-pointer flex-col overflow-hidden">
               <div className="block">
                 <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-raised">

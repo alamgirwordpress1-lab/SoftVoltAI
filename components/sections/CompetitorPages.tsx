@@ -11,8 +11,8 @@ const priority: [string, string, string][] = [
   ["White-label WordPress maintenance", "/services/white-label-wordpress-maintenance", "Updates, backups, security, edits and reporting you can resell."],
   ["White-label SEO services", "/services/white-label-seo-services", "Technical SEO, content and reporting for agency clients."],
   ["White-label Google Ads management", "/services/white-label-google-ads-management", "Campaign build and management with white-label reporting."],
-  ["White-label Shopify development", "/services/white-label-shopify-development", "Shopify stores, themes and customisation under your brand."],
-  ["White-label Laravel development", "/services/white-label-laravel-development", "Laravel apps, portals and integrations for agency clients."],
+  ["White-label Shopify development", "/services/shopify-development", "Shopify stores, themes and customisation under your brand."],
+  ["White-label Laravel development", "/services/laravel-development", "Laravel apps, portals and integrations for agency clients."],
 ];
 function PriorityLinks() {
   return (<section className="mt-12"><h2 className="text-3xl font-bold">Priority white-label services</h2><div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{priority.map(([t, h, d]) => (<Link key={h} href={h} className={card}><span className="font-bold">{t}</span><span className="mt-2 block opacity-80">{d}</span></Link>))}</div></section>);

@@ -43,9 +43,9 @@ How we work
 Pricing
 - Project work is a fixed price against a written scope. Ongoing work runs on a monthly retainer.
 - Monthly plans, billed monthly with no long-term contract:
-  Essential, from £500 a month: 1 active project at a time, WordPress and WooCommerce builds, 10 to 15 business-day turnaround, up to 5 pages per project, email support within 1 business day.
-  Growth, from £1,200 a month, our recommended plan: up to 3 active projects, WordPress, WooCommerce and headless Next.js, 7 to 10 business days, up to 10 pages per project, a named producer and shared channel, priority email and chat support.
-  Premium, from £2,400 a month: up to 6 active projects, builds plus AI automation, SEO and paid media, 5 to 7 business days, up to 15 pages per project, same-day priority support.
+  Essential, from $299 a month: 1 active project at a time, WordPress and WooCommerce builds, 10 to 15 business-day turnaround, up to 5 pages per project, email support within 1 business day.
+  Growth, from $399 a month, our recommended plan: up to 3 active projects, WordPress, WooCommerce and headless Next.js, 7 to 10 business days, up to 10 pages per project, a named producer and shared channel, priority email and chat support.
+  Premium, from $499 a month: up to 6 active projects, builds plus AI automation, SEO and paid media, 5 to 7 business days, up to 15 pages per project, same-day priority support.
   Enterprise is quoted individually: unlimited active projects, turnaround agreed in writing, capacity planning and multi-brand support.
 - Anything outside a plan, such as a one-off build, a migration or a rescue, is scoped and quoted separately at a fixed price.
 - An active project is one client website in production at a time; they can queue as many briefs as they like.
@@ -57,4 +57,4 @@ Trust
 - We can work under their NDA and contractor agreement or provide a mutual NDA. For EU and UK client data we use Standard Contractual Clauses or the UK IDTA with a data processing agreement.
 - To start we need whatever they have; the missing questions are asked in the scoping call.
 Where to point people
-- Services: softvoltai.com/services. Rates: softvoltai.com/rates. Case studies: softvoltai.com/case-studies. Contact form and the free 20-minute scoping call: softvoltai.com/contact.`;
+- Services: softvoltai.com/services. Pricing: softvoltai.com/pricing. Case studies: softvoltai.com/case-studies. Contact form and the free 20-minute scoping call: softvoltai.com/contact.`;

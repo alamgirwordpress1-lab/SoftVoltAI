@@ -69,7 +69,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const post = await cms.getPost(slug);
   if (!post) notFound();
 
-  const [all, chrome, copy, products] = await Promise.all([cms.getPosts(24), getSiteChrome(), getCopy(blogCopy), cms.getProducts()]);
+  const [all, chrome, copy, products] = await Promise.all([cms.getPosts(100), getSiteChrome(), getCopy(blogCopy), cms.getProducts()]);
   const words = copy.post;
 
   // getPosts returns newest first, so the post before this one in the list is

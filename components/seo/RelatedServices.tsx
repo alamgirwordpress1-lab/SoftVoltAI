@@ -17,8 +17,8 @@ const RULES: [RegExp, string, string][] = [
   [/next-js|nextjs|headless/, "/services/headless-wordpress-development", "headless WordPress development"],
   [/voice-agent|ai-voice/, "/products/softvolt-ai-voice-agent", "WordPress voice agent plugin"],
   [/nexwordx|headless/, "/products/nexwordx", "headless WordPress page builder"],
-  [/virtual-try|try-on/, "/products/ai-virtual-try-on", "WooCommerce virtual try-on plugin"],
-  [/guardwall|malware|security/, "/products/ai-guardwall", "WordPress AI security plugin"],
+  [/virtual-try|try-on/, "/products/woocommerce-virtual-try-on", "WooCommerce virtual try-on plugin"],
+  [/guardwall|malware|security/, "/products/softvoltai-bodyguard", "WordPress AI security plugin"],
   [/wordpress/, "/services/white-label-wordpress-development", "white label WordPress development"],
   [/seo|grow.*audience|social-media/, "/services/white-label-seo-services", "white label SEO services for agencies"],
 ];

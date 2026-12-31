@@ -88,13 +88,38 @@ export async function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }
 
-const KEYWORD_SEO: Record<string, { title: string; description: string }> = {
+const KEYWORD_SEO: Record<string, { title: string; description?: string }> = {
   "shopify-development": { title: "White Label Shopify Development for Agencies | SoftVolt AI", description: "White label Shopify development for agencies: theme builds, custom sections and store fixes delivered under your brand, with a written scope before work starts. Book a call or get a quote." },
   "laravel-development": { title: "White Label Laravel Agency for Agencies | SoftVolt AI", description: "A white label Laravel agency partner for web agencies: custom applications, APIs and admin panels built under your brand, with staged delivery and weekly demos. Book a call or get a quote." },
   "white-label-google-ads-management": { title: "White Label Google Ads Management for Agencies | From $499/mo", description: "White label Google Ads management for agencies from $499/mo: campaigns managed under your brand with client-ready reporting and conversion tracking checked. Book a call or see pricing." },
   "white-label-wordpress-development": { title: "White Label WordPress Development for Agencies | From $199", description: "White label WordPress development for agencies from $199: builds, fixes and care delivered under your brand, scoped in writing before work starts. Book a call or see pricing." },
   "website-maintenance": { title: "White Label Website Maintenance for Agencies | SoftVolt AI", description: "White label website maintenance for agencies: updates, backups, security checks and small fixes under your brand, with monthly reporting your clients can read. Book a call or get a quote." },
   "white-label-seo-services": { title: "White Label SEO Services for Agencies | From $199/mo", description: "White label SEO services for agencies from $199/mo: technical fixes, content and reporting under your brand, with no ranking guarantees. Book a call or see pricing." },
+  // title only: the description stays the one written in WordPress
+  "white-label-web-design": { title: "White Label Web Design for Agencies | SoftVolt AI" },
+  "white-label-web-development": { title: "White Label Web Development for Agencies | SoftVolt AI" },
+  "white-label-nextjs-development": { title: "White Label Next.js Development Agency | SoftVolt AI" },
+  "elementor-development": { title: "White Label Elementor Development Agency | SoftVolt AI" },
+  "wordpress-plugin-development": { title: "White Label WordPress Plugin Development | SoftVolt AI" },
+  "woocommerce-development": { title: "White Label WooCommerce Development | SoftVolt AI" },
+  "headless-wordpress-development": { title: "Headless WordPress Development Agency | SoftVolt AI" },
+  "landing-page-development": { title: "White Label Landing Page Development | SoftVolt AI" },
+  "nextjs-payload-postgresql": { title: "Next.js & Payload CMS Development Agency | SoftVolt AI" },
+  "nextjs-sanity-prismic": { title: "Next.js with Sanity or Prismic: Agency Builds | SoftVolt AI" },
+  "nextjs-postgres-apps": { title: "Next.js & PostgreSQL Web App Development | SoftVolt AI" },
+  "webflow-development": { title: "White Label Webflow Development Services | SoftVolt AI" },
+  "ai-automation": { title: "White Label AI Automation for Agencies | SoftVolt AI" },
+  "workflow-automation": { title: "n8n Workflow Automation for Agencies | SoftVolt AI" },
+  "ai-assistants-and-chat": { title: "White Label AI Chatbots for Agencies | SoftVolt AI" },
+  "internal-tools": { title: "Internal Tools & Dashboards for Agencies | SoftVolt AI" },
+  "white-label-digital-marketing": { title: "White Label Digital Marketing for Agencies | SoftVolt AI" },
+  "meta-ads-management": { title: "White Label Meta Ads Management | SoftVolt AI" },
+  "conversion-rate-optimisation": { title: "White Label CRO Services for Agencies | SoftVolt AI" },
+  "wordpress-security-malware-cleanup": { title: "WordPress Malware Removal Service | SoftVolt AI" },
+  "website-rescue-and-fixes": { title: "Website Rescue & Bug Fixing for Agencies | SoftVolt AI" },
+  "performance-optimisation": { title: "Core Web Vitals & Speed Optimisation | SoftVolt AI" },
+  "website-migration": { title: "Website Migration Services for Agencies | SoftVolt AI" },
+  "analytics-and-tracking": { title: "GA4 & GTM Conversion Tracking Setup | SoftVolt AI" },
 };
 
 export async function generateMetadata({
@@ -441,7 +466,7 @@ export default async function ServicePage({
         </section>
       ) : null}
 
-      {showFounder ? (<section className="container-x border-t border-line py-14 md:py-20"><span className="eyebrow">Our founder</span><h2 className="display display-md mt-4">Founder-led, based in Dhaka</h2><p className="mt-4 max-w-3xl text-muted">SoftVolt AI is founder-led by Md Alamgir Hossen, who has built websites and software for agencies and businesses since 2015. You deal with the person responsible for delivery, and the work is presented to your clients under your brand. Read more <a className="underline" href="/about">about SoftVolt AI</a> or <a className="underline" href="/rates">see our rates</a>.</p></section>) : null}
+      {showFounder ? (<section className="container-x border-t border-line py-14 md:py-20"><span className="eyebrow">Our founder</span><h2 className="display display-md mt-4">Founder-led, based in Dhaka</h2><p className="mt-4 max-w-3xl text-muted">SoftVolt AI is founder-led by Md Alamgir Hossen, who has built websites and software for agencies and businesses since 2015. You deal with the person responsible for delivery, and the work is presented to your clients under your brand. Read more <Link className="underline" href="/about">about SoftVolt AI</Link> or <Link className="underline" href="/pricing">see our pricing</Link>.</p></section>) : null}
 
       {service.agencies.length ? (
         <section
